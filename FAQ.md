@@ -24,3 +24,5 @@ The other option is to teach `lm-sensors` to ignore the specific broken sensor. 
 >         ignore temp1
 > 
 > Change iwlwifi-virtual- into anything else that throws errors when running sensors -u.
+
+See `man 5 sensors.conf` for more information on configuring `lm-sensors`.
