@@ -33,3 +33,6 @@ Detail the configuration options for the theme. List the defaults and what types
 
 ### Supported Versions
 List the versions of Liquidprompt the theme supports. Be explicit, do not just say "all" or "current".
+
+## Theme List
+To help users find your theme, you can add it to the [[Theme List|Themes]] wiki page. See that page for details on how to do that.
