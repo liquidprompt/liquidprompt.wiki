@@ -22,7 +22,7 @@ When in doubt, always quote a shell variable (`"$var"`).
 Special shell variables like `$?` and `$-` are treated no differently by the shell, they must also be quoted.
 
 There are two cases where quoting is optional:
-1. When setting a variable: `var=$other_var`.
+1. When setting a variable: `var=$other_var`. (But not when it comes after `local` or `typeset`, see below.)
    When setting a variable to something other than one variable, use quotes for clarity: `var="${var1}${var2}"`.
 2. When referencing a variable in a `[[ ... ]]` block.
 
@@ -34,6 +34,15 @@ var="$myvar $othervar"  # fixed
 [[ $var $othervar == one two ]]      # does not work
 [[ "$var $othervar" == "one two" ]]  # fixed
 ```
+
+In Zsh version 5.0.X (which Liquidprompt supports, and therefore must be accounted for), variable assignments that are part of a `local` or `typeset` command are treated as arguments, not assignments. They either must be quoted or on a separate line:
+```zsh
+typeset var=$myvar  # Not safe!
+typeset var="$myvar"  # safe
+typeset var
+var=$myvar  # also safe
+```
+The former is preferred when declaring one variable, while the second is preferred when declaring more than one local on the same line.
 
 ### Zsh special variables
 Zsh has a handful of variables that are "special", and do not play well with being declared as local. Always avoid naming any variables these (IFS being the exception, see above):
