@@ -44,6 +44,11 @@ var=$myvar  # also safe
 ```
 The former is preferred when declaring one variable, while the second is preferred when declaring more than one local on the same line.
 
+### Arrays
+Bash versions 3.2 and 4.2 are both filled with bugs when it comes to arrays. See commit [e121179](https://github.com/nojhan/liquidprompt/commit/e121179d1bb943ec3673e451deac2a0577adbb75) and [this Stack Overflow answer](https://stackoverflow.com/a/61551944/8338372) for details, but in general:
+
+Any time an array is referenced, unless there is 100% certainty that both the array will never be empty and none of the values in the array will be the empty string, instead of using the form `"${array[@]}"`, the form `${array[@]+"${array[@]}"}` must be used instead. When getting the number of values in the array (the length), unless you _know_ the array is already set, doing `array=( ${array[@]+"${array[@]}"} )` first (ideally in the default config section) is required.
+
 ### Zsh special variables
 Zsh has a handful of variables that are "special", and do not play well with being declared as local. Always avoid naming any variables these (IFS being the exception, see above):
 ```zsh
