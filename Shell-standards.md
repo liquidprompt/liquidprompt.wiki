@@ -24,7 +24,7 @@ Special shell variables like `$?` and `$-` are treated no differently by the she
 There are two cases where quoting is optional:
 1. When setting a variable: `var=$other_var`. (But not when it comes after `local` or `typeset`, see below.)
    When setting a variable to something other than one variable, use quotes for clarity: `var="${var1}${var2}"`.
-2. When referencing a variable in a `[[ ... ]]` block.
+2. When referencing a variable as the first variable in a `[[ ... ]]` block.
 
 Both of these exceptions are not exceptions if the string you are building contains whitespace:
 ```bash
@@ -35,6 +35,12 @@ var="$myvar $othervar"  # fixed
 [[ "$var $othervar" == "one two" ]]  # fixed
 ```
 
+If comparing two variables in a `[[ ... ]]` block, the second variable must be quoted to prevent it being expanded as a glob:
+```bash
+[[ $var == $othervar ]]      # does not work, $othervar will be subjected to glob expansion
+[[ $var == "$othervar" ]]    # fixed
+```
+
 In Zsh version 5.0.X (which Liquidprompt supports, and therefore must be accounted for), variable assignments that are part of a `local` or `typeset` command are treated as arguments, not assignments. They either must be quoted or on a separate line:
 ```zsh
 typeset var=$myvar  # Not safe!
@@ -43,6 +49,8 @@ typeset var
 var=$myvar  # also safe
 ```
 The former is preferred when declaring one variable, while the second is preferred when declaring more than one local on the same line.
+
+There are almost no scenarios where quoting a variable is incorrect, so unless you know for sure that not quoting it is safe, just quote it!
 
 ### Arrays
 Bash versions 3.2 and 4.2 are both filled with bugs when it comes to arrays. See commit [e121179](https://github.com/nojhan/liquidprompt/commit/e121179d1bb943ec3673e451deac2a0577adbb75) and [this Stack Overflow answer](https://stackoverflow.com/a/61551944/8338372) for details, but in general:
