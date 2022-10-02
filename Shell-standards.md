@@ -59,13 +59,21 @@ Any time an array is referenced, unless there is 100% certainty that both the ar
 
 To ensure portability between Bash (which start indexing at 0) and Zsh (which starts indexing at 1), you must use `_LP_FIRST_INDEX` when accessing an item in array, for instance, for accessing the 3rd element (thus at index 2 for Bash): `${array[_LP_FIRST_INDEX+2]}`.
 
-### Function names
+### Naming
+
+#### Functions
 
 Functions starting with `lp` or any other alphanumeric character are public functions designed to be used by users on the command line or in their config.
 
 Functions starting with `_lp` are theme level functions, designed to be used by themes. These include data, theme, and utility functions.
 
 Functions starting with `__lp` are internal functions, designed to be used only by Liquid Prompt internals. These functions should not be used by users or themes, as they are not guaranteed to not change between versions.
+
+#### Return values
+
+Theme and internal functions should return a code, thus any value computed by a function should go in a public variable.
+This variable should use the function name without the underscore prefix.
+For instance: the `_lp_grep_fields` function sets the `lp_grep_fields` variable with its "returned" value.
 
 
 ### Zsh special variables
