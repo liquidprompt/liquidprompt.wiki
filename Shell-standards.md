@@ -78,6 +78,22 @@ For instance: the `_lp_grep_fields` function sets the `lp_grep_fields` variable 
 
 ### Data functions
 
+#### Enabling/disabling
+
+New data feature may generally come with a global variable controlling if the feature is enabled or not.
+The variable should be named `LP_ENABLE_X`.
+
+#### Purpose
+
+Functions adding new data to the prompt should be separated in two:
+
+1. a function for computing the data itself —without formatting—,
+   it generally starts with a `(( LP_ENABLE_X )) || return 2` optimization guard,
+2. a function for formatting the computed data, named with a `_color` suffix,
+   that may be guarded with `(( LP_ENABLE_COLOR )) || return 2`.
+
+#### Return value
+
 All data functions will return "true" (meaning return code `0`) when they are both enabled and have data.
 They will return "false" (meaning return code `1`) when they do not have data.
 Most will return `2` when they are disabled, either through the config or because the tool they depend on is not installed.
