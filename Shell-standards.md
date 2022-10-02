@@ -76,6 +76,19 @@ This variable should use the function name without the underscore prefix.
 For instance: the `_lp_grep_fields` function sets the `lp_grep_fields` variable with its "returned" value.
 
 
+### Data functions
+
+All data functions will return "true" (meaning return code `0`) when they are both enabled and have data.
+They will return "false" (meaning return code `1`) when they do not have data.
+Most will return `2` when they are disabled, either through the config or because the tool they depend on is not installed.
+Such disable config options will be documented.
+Exceptions to this rule are explicitly documented.
+
+When a function returns "false", any return variables are not guaranteed to be set.
+If running with `set -u` (or when building a theme to be distributed),
+guard any return variable accesses with a check of the return code, or use `${var-}` syntax.
+
+
 ### Zsh special variables
 
 Zsh has a handful of variables that are "special", and do not play well with being declared as local. Always avoid naming any variables these (IFS being the exception, see above):
