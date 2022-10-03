@@ -48,7 +48,8 @@ typeset var="$myvar"  # safe
 typeset var
 var=$myvar  # also safe
 typeset var=()  # not safe!
-typeset -a var  # safe
+typeset -a var
+var=()  # safe
 ```
 The `typeset var="$myvar"` form is preferred when declaring one variable, while the `typeset var` form is preferred when declaring more than one local on the same line.
 
