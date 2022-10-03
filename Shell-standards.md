@@ -43,12 +43,14 @@ If comparing two variables in a `[[ ... ]]` block, the second variable must be q
 
 In Zsh version 5.0.X (which Liquidprompt supports, and therefore must be accounted for), variable assignments that are part of a `local` or `typeset` command are treated as arguments, not assignments. They either must be quoted or on a separate line:
 ```zsh
-typeset var=$myvar  # Not safe!
+typeset var=$myvar  # not safe!
 typeset var="$myvar"  # safe
 typeset var
 var=$myvar  # also safe
+typeset var=()  # not safe!
+typeset -a var  # safe
 ```
-The former is preferred when declaring one variable, while the second is preferred when declaring more than one local on the same line.
+The `typeset var="$myvar"` form is preferred when declaring one variable, while the `typeset var` form is preferred when declaring more than one local on the same line.
 
 There are almost no scenarios where quoting a variable is incorrect, so unless you know for sure that not quoting it is safe, just quote it!
 
@@ -58,6 +60,8 @@ Bash versions 3.2 and 4.2 are both filled with bugs when it comes to arrays. See
 Any time an array is referenced, unless there is 100% certainty that both the array will never be empty and none of the values in the array will be the empty string, instead of using the form `"${array[@]}"`, the form `${array[@]+"${array[@]}"}` must be used instead. When getting the number of values in the array (the length), unless you _know_ the array is already set, doing `array=( ${array[@]+"${array[@]}"} )` first (ideally in the default config section) is required.
 
 To ensure portability between Bash (which start indexing at 0) and Zsh (which starts indexing at 1), you must use `_LP_FIRST_INDEX` when accessing an item in array, for instance, for accessing the 3rd element (thus at index 2 for Bash): `${array[_LP_FIRST_INDEX+2]}`.
+
+If declaring an array as a local variable, it must be done as `local -a var`, and the assignment must be on a following line due to a bug in Zsh 5.0.X.
 
 ### Naming
 
