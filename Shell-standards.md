@@ -85,7 +85,7 @@ For instance: the `_lp_grep_fields` function sets the `lp_grep_fields` variable 
 
 #### Enabling/disabling
 
-New data feature may generally come with a global variable controlling if the feature is enabled or not.
+New data feature should generally come with a global variable controlling if the feature is enabled or not.
 The variable should be named `LP_ENABLE_X`.
 
 #### Purpose
@@ -95,7 +95,7 @@ Functions adding new data to the prompt should be separated in two:
 1. a function for computing the data itself —without formatting—,
    it generally starts with a `(( LP_ENABLE_X )) || return 2` optimization guard,
 2. a function for formatting the computed data, named with a `_color` suffix,
-   that may be guarded with `_lp_<data_function> || return 2`.
+   that should be guarded with `_lp_<data_function> || return 2`.
 
 #### Return value
 
