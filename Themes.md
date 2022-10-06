@@ -4,6 +4,24 @@ If you would like to find more themes for Liquidprompt, you can browse this list
 
 If you would like your theme featured here, you can open an issue with a link to your theme, and a short description of what it aims to do. You can also tag it with the `liquidprompt-theme` topic.
 
+
+## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
+
+![DotMatrix full prompt](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-intro-chevron.png)
+
+DotMatrix is an original prompt design, very carefully designed,
+that will completely changes the way you imagine the prompt.
+
+It is focused on *improving the user experience*,
+by vastly improving the ability of the user to immediately spot
+what she should do following her system's state changes.
+
+Has such, you may find it a little bit disconcerting at first.
+But we believe that the advantages of this design makes it worth the effort.
+
+It is also accessible to most colorblind people.
+
+
 ## [Neon](https://github.com/nojhan/lp-neon)
 
 ![Neon full prompt](https://raw.githubusercontent.com/nojhan/lp-neon/main/neon-long.png)
