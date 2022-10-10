@@ -9,7 +9,7 @@ If you would like your theme featured here, you can open an issue with a link to
 
 ![DotMatrix full prompt](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-intro-chevron.png)
 
-DotMatrix is an original prompt design, very carefully designed,
+DotMatrix is an unique prompt theme, very carefully designed,
 that will completely changes the way you imagine the prompt.
 
 It is focused on *improving the user experience*,
@@ -39,3 +39,16 @@ The theme features three rows:
 3. the third one is dedicated to the prompt (runtime, error code, prompt mark), in cyan.
 
 Within each row, important notice are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
+
+## [Pureship](https://github.com/nojhan/lp-pureship)
+
+![Liquidship full prompt](https://raw.githubusercontent.com/nojhan/lp-pureship/main/screenshots/liquidship-long.png)
+
+Pureship is actually a set of 3 themes.
+
+All of them are emulating the design of other prompt systems,
+namely [starship](https://starship.rs) (and [spaceship](https://spaceship-prompt.sh),
+which share the same design), and [pure](https://github.com/sindresorhus/pure).
+
+The third theme —*liquidship*— is an improved version of *starship*, with all the features of Liquid Prompt
+and some ergonomics improvements.
