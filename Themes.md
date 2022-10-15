@@ -28,11 +28,10 @@ that will completely changes the way you imagine the prompt.
 It is focused on *improving the user experience*,
 by vastly improving the ability of the user to immediately spot
 what she should do following her system's state changes.
-
 Has such, you may find it a little bit disconcerting at first.
 But we believe that the advantages of this design makes it worth the effort.
 
-It is also accessible to most colorblind people.
+It is also accessible to most colorblind people and comes with many style variants.
 
 
 ## [Neon](https://github.com/nojhan/lp-neon)
