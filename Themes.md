@@ -4,6 +4,19 @@ If you would like to find more themes for Liquidprompt, you can browse this list
 
 If you would like your theme featured here, you can open an issue with a link to your theme, and a short description of what it aims to do. You can also tag it with the `liquidprompt-theme` topic.
 
+Note that the screenshots displayed here are of the *very long* prompts,
+a rare event you would see only if your session is in a "surprising" state.
+In most common states, the Liquid Prompt may be very compact (the default theme being just `[:~] $`, for instance).
+
+Nonetheless, the screenshots here should be (more or less) in the same states, and show the same information (to the extent that they actually support it).
+
+## Default
+
+![Default](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/default-long.png)
+
+The default theme for Liquid Prompt targets a simple, one line, classical prompt,
+while having all the features.
+
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
