@@ -7,7 +7,7 @@ If you would like your theme featured here, you can open an issue with a link to
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
-![DotMatrix full prompt](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-intro-chevron.png)
+![DotMatrix full prompt](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-long-chevron.png)
 
 DotMatrix is an unique prompt theme, very carefully designed,
 that will completely changes the way you imagine the prompt.
