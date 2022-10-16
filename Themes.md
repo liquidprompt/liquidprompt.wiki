@@ -10,17 +10,26 @@ In most common states, the Liquid Prompt may be very compact (the default theme 
 
 Nonetheless, the screenshots here should be (more or less) in the same states, and show the same information (to the extent that they actually support it).
 
+
 ## Default
 
-![Default](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/default-long.png)
+![default](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/default-long.png)
 
 The default theme for Liquid Prompt targets a simple, one line, classical prompt,
 while having all the features.
 
 
+## Alternate VCS
+
+![alternate_vcs](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/included/alternate_vcs-long.png)
+
+The `alternate_vcs` theme is included with Liquid Prompt.
+It is designed to be more flexible than the default theme in terms of what Version Control Systems information is shown in the prompt.
+
+
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
-![DotMatrix full prompt](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-long-chevron.png)
+![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-long-chevron.png)
 
 DotMatrix is an unique prompt theme, very carefully designed,
 that will completely changes the way you imagine the prompt.
@@ -36,7 +45,7 @@ It is also accessible to most colorblind people and comes with many style varian
 
 ## [Neon](https://github.com/nojhan/lp-neon)
 
-![Neon full prompt](https://raw.githubusercontent.com/nojhan/lp-neon/main/neon-long.png)
+![neon](https://raw.githubusercontent.com/nojhan/lp-neon/main/neon-long.png)
 
 The neon theme is an extension of the default theme, featuring a "techno-ascii-art" style.
 
@@ -52,9 +61,10 @@ The theme features three rows:
 
 Within each row, important notice are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
 
+
 ## [Pureship](https://github.com/nojhan/lp-pureship)
 
-![Liquidship full prompt](https://raw.githubusercontent.com/nojhan/lp-pureship/main/screenshots/liquidship-long.png)
+![liquidship](https://raw.githubusercontent.com/nojhan/lp-pureship/main/screenshots/liquidship-long.png)
 
 Pureship is actually a set of 3 themes.
 
