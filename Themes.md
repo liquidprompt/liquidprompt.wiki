@@ -62,6 +62,21 @@ The theme features three rows:
 Within each row, important notice are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
 
 
+## [Solid](https://github.com/nojhan/lp-solid)
+
+![Solid](https://raw.githubusercontent.com/nojhan/lp-solid/main/solid-long.png)
+
+The *solid* theme is a didactic theme.
+Its aim is not to actually be used as a day-to-day prompt (but you do you), but to expose everything that Liquid Prompt actually watches.
+
+It shows a table with the full state of the system, as seen by Liquid Prompt.
+All data sources that Liquid Prompt handle are shown at all time, along with their state:
+- either "no state" (blank space in purple),
+- "some state" (value in cyan),
+- "warning state" (value in yellow)
+- or "disabled data source" (stroke through).
+
+
 ## [Pureship](https://github.com/nojhan/lp-pureship)
 
 ![liquidship](https://raw.githubusercontent.com/nojhan/lp-pureship/main/screenshots/liquidship-long.png)
