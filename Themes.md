@@ -1,6 +1,20 @@
-# List of Liquidprompt Themes
+# List of Liquid Prompt Themes
 
-If you would like to find more themes for Liquidprompt, you can browse this list, or the [liquidprompt-theme](https://github.com/topics/liquidprompt-theme) topic on Github.
+## How to install
+
+To install and use a theme, download its repository somewhere, source its `.theme` file after sourcing `liquidprompt`, and then call `lp_theme` with the theme name:
+
+```sh
+source <your_path_to_LP>/liquidprompt
+source <your_path_to_theme_X>/X.theme
+lp_theme X
+```
+
+Notes: some theme files actually load several themes, you can check their names after having sourced it by calling `lp_theme --list`.
+
+## About Themes
+
+If you would like to find more themes for Liquidprompt, you can browse the list below, or the [liquidprompt-theme](https://github.com/topics/liquidprompt-theme) topic on Github.
 
 If you would like your theme featured here, you can open an issue with a link to your theme, and a short description of what it aims to do. You can also tag it with the `liquidprompt-theme` topic.
 
