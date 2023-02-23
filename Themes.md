@@ -43,7 +43,7 @@ It is designed to be more flexible than the default theme in terms of what Versi
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
-![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/dotmatrix-long-chevron.png)
+![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/screenshots/dotmatrix-long-chevron.png)
 
 DotMatrix is an unique prompt theme, very carefully designed,
 that will completely changes the way you imagine the prompt.
