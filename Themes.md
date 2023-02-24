@@ -41,6 +41,15 @@ The `alternate_vcs` theme is included with Liquid Prompt.
 It is designed to be more flexible than the default theme in terms of what Version Control Systems information is shown in the prompt.
 
 
+## Unfold
+
+![unfold](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/included/unfold-long.png)
+
+The `unfold` theme is included with Liquid Prompt. It rearranges the default prompt.
+
+It spreads the prompt in three sections on two lines: the main segments are on the first line, left-aligned, while less important ones are righ-aligned. The second line shows the prompt, along with only immediate information (errors, etc.), which makes the prompt location more stable on the screen.
+
+
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
 ![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/screenshots/dotmatrix-long-chevron.png)
