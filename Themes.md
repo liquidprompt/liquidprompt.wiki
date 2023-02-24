@@ -2,7 +2,7 @@
 
 ## How to install
 
-To install and use a theme, download its repository somewhere, source its `.theme` file after sourcing `liquidprompt`, and then call `lp_theme` with the theme name:
+To install and use a theme, download its repository somewhere, source its `*.theme` file after sourcing `liquidprompt`, and then call `lp_theme` with the theme name:
 
 ```sh
 source <your_path_to_LP>/liquidprompt
