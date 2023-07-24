@@ -1,4 +1,4 @@
-# List of Liquid Prompt Themes
+# Introduction
 
 ## How to install
 
@@ -24,6 +24,7 @@ In most common states, the Liquid Prompt may be very compact (the default theme 
 
 Nonetheless, the screenshots here should be (more or less) in the same states, and show the same information (to the extent that they actually support it).
 
+# List of Liquid Prompt Themes
 
 ## Default
 
@@ -120,3 +121,12 @@ which share the same design), and [pure](https://github.com/sindresorhus/pure).
 
 The third theme —*liquidship*— is an improved version of *starship*, with all the features of Liquid Prompt
 and some ergonomics improvements.
+
+# Status bar
+
+While not really a theme in itself, Liquid Prompt can be used as a status bar for your favorite desktop environment.
+The directory [contrib/status-bar](https://github.com/nojhan/liquidprompt/tree/master/contrib/status-bar) shows an example of configuration able to display an X window holding an up-to-date Liquid Prompt as a status bar.
+
+The following screenshot shows an [i3](https://i3wm.org/) session, with Liquid Prompt used as a status bar on top of the screen,
+and a classical *i3bar* at the bottom of the screen, for reference:
+![liquidprompt-i3](https://github.com/nojhan/liquidprompt/assets/285009/acc3f119-23a0-485a-8816-3c40d7b1afa8)
