@@ -84,6 +84,14 @@ The theme features three rows:
 
 Within each row, important notice are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
 
+## [GitCrux](https://github.com/nojhan/lp-gitcrux)
+
+![GitCrux](https://raw.githubusercontent.com/nojhan/lp-gitcrux/main/add-commit.png)
+
+The objective of GitCrux is to help you finding which Git command to use, given the current state of your Git repository. Hints are given in a visual way, helping the user to understand what commands will change.
+
+It targets users who are starting out with Git and struggle to remember the classical Git workflow.
+
 
 ## [Solid](https://github.com/nojhan/lp-solid)
 
