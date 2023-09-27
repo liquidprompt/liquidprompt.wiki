@@ -14,7 +14,7 @@ Notes: some theme files actually load several themes, you can check their names 
 
 ## About Themes
 
-If you would like to find more themes for Liquidprompt, you can browse the list below, or the [liquidprompt-theme](https://github.com/topics/liquidprompt-theme) topic on Github.
+If you would like to find more themes for Liquidprompt, you can browse the list below or the [liquidprompt-theme](https://github.com/topics/liquidprompt-theme) topic on Github.
 
 If you would like your theme featured here, you can open an issue with a link to your theme, and a short description of what it aims to do. You can also tag it with the `liquidprompt-theme` topic.
 
@@ -30,7 +30,7 @@ Nonetheless, the screenshots here should be (more or less) in the same states, a
 
 ![default](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/default-long.png)
 
-The default theme for Liquid Prompt targets a simple, one line, classical prompt,
+The default theme for Liquid Prompt targets a simple, one-line, classical prompt,
 while having all the features.
 
 
@@ -48,21 +48,21 @@ It is designed to be more flexible than the default theme in terms of what Versi
 
 The `unfold` theme is included with Liquid Prompt. It rearranges the default prompt.
 
-It spreads the prompt in three sections on two lines: the main segments are on the first line, left-aligned, while less important ones are righ-aligned. The second line shows the prompt, along with only immediate information (errors, etc.), which makes the prompt location more stable on the screen.
+It spreads the prompt in three sections on two lines: the main segments are on the first line, left-aligned, while less important ones are right-aligned. The second line shows the prompt, along with only immediate information (errors, etc.), which makes the prompt location more stable on the screen.
 
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
 ![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/screenshots/dotmatrix-long-chevron.png)
 
-DotMatrix is an unique prompt theme, very carefully designed,
-that will completely changes the way you imagine the prompt.
+DotMatrix is a unique prompt theme, very carefully designed,
+that will completely change the way you imagine the prompt.
 
 It is focused on *improving the user experience*,
 by vastly improving the ability of the user to immediately spot
 what she should do following her system's state changes.
-Has such, you may find it a little bit disconcerting at first.
-But we believe that the advantages of this design makes it worth the effort.
+As such, you may find it a little bit disconcerting at first.
+But we believe that the advantages of this design make it worth the effort.
 
 It is also accessible to most colorblind people and comes with many style variants.
 
@@ -75,7 +75,7 @@ The neon theme is an extension of the default theme, featuring a "techno-ascii-a
 
 This prompt is a fully usable theme, designed to be easier to visually parse than the default theme.
 
-It is also an example of how to build a theme modifiyng colors and structure of the sections.
+It is also an example of how to build a theme by modifying the colors and structure of the sections.
 
 The theme features three rows:
 
@@ -83,13 +83,13 @@ The theme features three rows:
 2. the second row displays "primary" information (user, path, VCS, etc.), in green,
 3. the third one is dedicated to the prompt (runtime, error code, prompt mark), in cyan.
 
-Within each row, important notice are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
+Within each row, important notices are displayed in bold (and thus probably in a slightly lighter color, depending on your terminal configuration).
 
 ## [GitCrux](https://github.com/nojhan/lp-gitcrux)
 
 ![GitCrux](https://raw.githubusercontent.com/nojhan/lp-gitcrux/main/add-commit.png)
 
-The objective of GitCrux is to help you finding which Git command to use, given the current state of your Git repository. Hints are given in a visual way, helping the user to understand what commands will change.
+The objective of GitCrux is to help you find which Git command to use, given the current state of your Git repository. Hints are given in a visual way, helping the user to understand what commands will change.
 
 It targets users who are starting out with Git and struggle to remember the classical Git workflow.
 
@@ -102,7 +102,7 @@ The *solid* theme is a didactic theme.
 Its aim is not to actually be used as a day-to-day prompt (but you do you), but to expose everything that Liquid Prompt actually watches.
 
 It shows a table with the full state of the system, as seen by Liquid Prompt.
-All data sources that Liquid Prompt handle are shown at all time, along with their state:
+All data sources that Liquid Prompt handles are shown at all times, along with their state:
 - either "no state" (blank space in purple),
 - "some state" (value in cyan),
 - "warning state" (value in yellow)
@@ -125,7 +125,7 @@ and some ergonomics improvements.
 # Status bar
 
 While not really a theme in itself, Liquid Prompt can be used as a status bar for your favorite desktop environment.
-The directory [contrib/status-bar](https://github.com/nojhan/liquidprompt/tree/master/contrib/status-bar) shows an example of configuration able to display an X window holding an up-to-date Liquid Prompt as a status bar.
+The directory [contrib/status-bar](https://github.com/nojhan/liquidprompt/tree/master/contrib/status-bar) shows an example of a configuration able to display an X window holding an up-to-date Liquid Prompt as a status bar.
 
 The following screenshot shows an [i3](https://i3wm.org/) session, with Liquid Prompt used as a status bar on top of the screen,
 and a classical *i3bar* at the bottom of the screen, for reference:
