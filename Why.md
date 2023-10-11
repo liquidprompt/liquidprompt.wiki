@@ -28,8 +28,7 @@ A lot of people seem to enjoy programming their prompt from scratch and drop it 
 For the purpose of this article, I only considered 7 prompts, among the most popular, as per the number of fan articles seen by Google and as per stars on Github:
 
 - [PowerLevel10k](https://github.com/romkatv/powerlevel10k), the most popular,
-- [Starship](https://github.com/starship/starship), the one programmed in Rust,
-- [Spaceship](https://github.com/spaceship-prompt/spaceship-prompt), the original one,
+- [Starship](https://github.com/starship/starship), the one programmed in Rust, and [Spaceship](https://github.com/spaceship-prompt/spaceship-prompt), the original one,
 - [Powerline](https://github.com/powerline/powerline), coming from status lines,
 - [Pure](https://github.com/sindresorhus/pure), the surprisingly successful minimal one,
 - [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder.
@@ -48,20 +47,32 @@ Seeing a *state change* right where the user actually looks is a very good *feed
 But of course this feedback should not come in the way of how the user works.
 
 States should be chosen and displayed according to their importance for the user's work.
-More precisely, a prompt should:
+More precisely, a good prompt is a prompt which is:
 
-- target states that can change by themselves or be changed by the user,
-- embrace the fact that some states change less often than others,
-- make more visible the feedback for more important state changes, while not polluting the visibility of stable/anecdotal states,
-- avoid being just a collection of states that only rarely change,
-- be easy to immediately adapt the display of information, if needed.
+- **focused**: it targets states that are actually useful to the user *during a work session*,
+- **seamless**: it does not product friction with the user workflow,
+- **scoped**: it targets states that can change by themselves or be changed by the user,
+- **measured**: it embraces the fact that some states change less often than others (and thus it avoids being just a collection of states that only rarely change),
+- **accentuated**: it makes more visible the feedback for more important state changes, while not polluting the visibility of stable/anecdotal states,
+- **configurable**: be easy to immediately adapt the display of information, if needed.
 
 To state it shortly, a good prompt system must be **well designed**.
 
+My assessment of the overall design of the contestants is summarized in the following table,
+while the rest of the article goes into more details as for the *why*:
 
-## Essential Features are Essentials
+| Prompt        | Focused | Seamless | Scoped | Measured | Accentuated | Configurable |
+| ------------- | ------- | -------- | ------ | -------- | ----------- | ------------ |
+| Liquid Prompt | ⭐⭐🌟  |  ⭐⭐    |  ⭐⭐  |  ⭐⭐🌟  |  ⭐⭐🌟     |  ⭐⭐🌟      |
+| PowerLevel10k | ⭐⭐    |  ⭐⭐🌟  |  ⭐⭐  |  ⭐⭐    |  ⭐⭐       |  ⭐⭐        |
+| Pure          | ⭐      |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐          |
+| *ship         | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐⭐        |
+| Powerline     | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐          |
 
-So what kind of features do our seven contestants support?
+
+## Focused: Essential Features are Essentials
+
+So what kind of features do our six contestants support?
 One can consider six categories (here from the most important to the least important):
 
 1. classical shell essentials,
@@ -75,7 +86,8 @@ One can consider six categories (here from the most important to the least impor
 ## Design Versatility
 
 
-## It's About Time
+## Seamless: It's About Time
 
 
 ## Which Prompt for Which Use?
+
