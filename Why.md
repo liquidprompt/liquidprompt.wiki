@@ -1,4 +1,16 @@
 
+# TL;DR: Abstract
+
+If you use the command line, you would most certainly benefit from using a good prompt system instead of the default one.
+Among the seven most known prompt systems, some have a better design and some better supports certain features.
+
+Our main conclusions are:
+
+- If you are looking for the design providing the best overall user experience, you should probably use Liquid Prompt.
+- If speed is of the utmost importance, you should bet on PowerLevel10k.
+- If you are a devops juggling with containers, Starship seems to be the best option for you.
+
+
 # A Prompt Systems Comparison
 
 ## What is a Prompt?
@@ -28,10 +40,11 @@ A lot of people seem to enjoy programming their prompt from scratch and drop it 
 For the purpose of this article, I only considered 7 prompts, among the most popular, as per the number of fan articles seen by Google and as per stars on Github:
 
 - [PowerLevel10k](https://github.com/romkatv/powerlevel10k), the most popular,
-- [Starship](https://github.com/starship/starship), the one programmed in Rust, and [Spaceship](https://github.com/spaceship-prompt/spaceship-prompt), the original one,
+- [Starship](https://github.com/starship/starship), the one programmed in Rust, and [Spaceship](https://github.com/spaceship-prompt/spaceship-prompt), the original one (in the following, both are considered as one system, given their proximity, but you probably will use Starship, anyway),
 - [Powerline](https://github.com/powerline/powerline), coming from status lines,
 - [Pure](https://github.com/sindresorhus/pure), the surprisingly successful minimal one,
-- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder.
+- [Oh-My-Posh](https://ohmyposh.dev), the portable one,
+- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder (historically the first to appear().
 
 Note that the number of stars is not necessarily correlated with the age of the software.
 For instance, Liquid Prompt first started in 2010, while Powerlevel10k started in 2014 and Starship in 2019.
@@ -58,36 +71,65 @@ More precisely, a good prompt is a prompt which is:
 
 To state it shortly, a good prompt system must be **well designed**.
 
-My assessment of the overall design of the contestants is summarized in the following table,
-while the rest of the article goes into more details as for the *why*:
+My assessment of the overall design of the contestants is summarized in the following table:
 
 | Prompt        | Focused | Seamless | Scoped | Measured | Accentuated | Configurable |
 | ------------- | ------- | -------- | ------ | -------- | ----------- | ------------ |
 | Liquid Prompt | ⭐⭐🌟  |  ⭐⭐    |  ⭐⭐  |  ⭐⭐🌟  |  ⭐⭐🌟     |  ⭐⭐🌟      |
 | PowerLevel10k | ⭐⭐    |  ⭐⭐🌟  |  ⭐⭐  |  ⭐⭐    |  ⭐⭐       |  ⭐⭐        |
-| Pure          | ⭐      |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐          |
+| Oh-My-Posh    | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
+| Pure          | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
 | *ship         | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐⭐        |
 | Powerline     | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐          |
 
+The "Design" section of the article (see below) goes into more details as for the *why*.
 
-## Focused: Essential Features are Essentials
+
+## Not All Features Are Born Equals
 
 So what kind of features do our six contestants support?
 One can consider six categories (here from the most important to the least important):
 
-1. classical shell essentials,
-2. version control,
-3. environments,
-4. toolsets versions,
-5. miscellaneous shell features,
-6. services.
+1. **shell essentials**: features usually found in a classic prompt (path, user, exit codes…), useful in everyday use (jobs, sensors, multiplexer integration…), or generally considered important (themes…).
+2. **version control**: Git, Mercurial and co.
+3. **environments**: dynamic configuration detection (virtual env, shell variables, containers…).
+4. **toolsets versions**: current version of specific tools (programming languages, build chains, tools…).
+5. **miscellaneous shell features**: shell-related features considered less important (network, terminal title, hyperlinks…).
+6. **services**: services running permanently, online or on the machine (music, weather…).
+
+Theses categories are delineated with the main use of the terminal in mind:
+
+- Features in the *shell essentials* category is what you will need the most often, whatever you are doing in your terminal.
+- If you are a programmer, you will pay additional attention to the *version control* and *environments* categories.
+- If you are a devops, the *dev context* category is also of interest to you.
+- If you do sysadmin, the *miscellaneous* category may contain some mildly interesting features.
+- If you need features in the *services* category, you probably misunderstood what a *command line interface* is, or you are looking for a *status bar* (which a prompt system can be).
+
+My assessment of the overall support of each feature sets is summarized in the following table:
+
+| Prompt        | Essentials | Version control | Environments | Toolsets | Misc   | Services |
+| ------------- | ---------- | --------------- | ------------ | -------- | ------ | -------- |
+| Liquid Prompt | ⭐⭐🌟     | ⭐⭐🌟          | ⭐⭐🌟       | ⭐       | ⭐⭐   |          |
+| *ship         | ⭐⭐       | ⭐⭐            | ⭐⭐🌟       | ⭐⭐🌟   | ⭐     |          |
+| PowerLevel10k | ⭐⭐       | ⭐              | ⭐⭐🌟       | ⭐⭐     | ⭐⭐   | ⭐       |
+| Oh-My-Posh    | ⭐         | ⭐⭐            | ⭐           | ⭐⭐     | ⭐     | ⭐⭐     |
+| Powerline     | ⭐         | ⭐              | ⭐           |          | ⭐⭐   | ⭐⭐🌟   |
+| Pure          | ⭐         | ⭐              |              |          |        |          |
+
+The "Features" section below goes into details about how certain prompts supports some of those categories.
 
 
-## Design Versatility
+# Design
 
+## Focused: Essential Features are Essentials
 
 ## Seamless: It's About Time
 
+## Design Configurability
 
-## Which Prompt for Which Use?
+
+# Features
+
+
+# Conclusion: Which Prompt for Which Use?
 
