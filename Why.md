@@ -10,6 +10,9 @@ Our main conclusions are:
 - If speed is of the utmost importance, you should bet on PowerLevel10k.
 - If you are a devops juggling with containers, Starship seems to be the best option for you.
 
+This article is in two main parts: the first one introducing the subject and presenting the main assessments,
+and the second part going into details.
+
 
 # A Prompt Systems Comparison
 
@@ -75,12 +78,12 @@ My assessment of the overall design of the contestants is summarized in the foll
 
 | Prompt        | Focused | Seamless | Scoped | Measured | Accentuated | Configurable |
 | ------------- | ------- | -------- | ------ | -------- | ----------- | ------------ |
-| Liquid Prompt | ⭐⭐🌟  |  ⭐⭐    |  ⭐⭐  |  ⭐⭐🌟  |  ⭐⭐🌟     |  ⭐⭐🌟      |
-| PowerLevel10k | ⭐⭐    |  ⭐⭐🌟  |  ⭐⭐  |  ⭐⭐    |  ⭐⭐       |  ⭐⭐        |
-| Oh-My-Posh    | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
-| Pure          | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
-| *ship         | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐⭐        |
-| Powerline     | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐          |
+| Liquid Prompt | 🌟🌟🌟  |  ⭐⭐    |  ⭐⭐  |  🌟🌟🌟  |  🌟🌟🌟     |  🌟🌟🌟      |
+| PowerLevel10k | ⭐⭐    |  🌟🌟🌟  |  ⭐⭐  |  ⭐⭐    |  ⭐⭐       |  ⭐⭐        |
+| Oh-My-Posh    | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ☀️          |  ⭐⭐        |
+| Pure          | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ☀️          |  ⭐⭐        |
+| *ship         | ☀️       |  ⭐⭐    |  ☀️     |  ☀️       |  ☀️          |  ⭐⭐        |
+| Powerline     | ☀️       |  ⭐⭐    |  ☀️     |  ☀️       |  ☀️          |  ☀️           |
 
 The "Design" section of the article (see below) goes into more details as for the *why*.
 
@@ -109,21 +112,27 @@ My assessment of the overall support of each feature sets is summarized in the f
 
 | Prompt        | Essentials | Version control | Environments | Toolsets | Misc   | Services |
 | ------------- | ---------- | --------------- | ------------ | -------- | ------ | -------- |
-| Liquid Prompt | ⭐⭐🌟     | ⭐⭐🌟          | ⭐⭐🌟       | ⭐       | ⭐⭐   |          |
-| *ship         | ⭐⭐       | ⭐⭐            | ⭐⭐🌟       | ⭐⭐🌟   | ⭐     |          |
-| PowerLevel10k | ⭐⭐       | ⭐              | ⭐⭐🌟       | ⭐⭐     | ⭐⭐   | ⭐       |
-| Oh-My-Posh    | ⭐         | ⭐⭐            | ⭐           | ⭐⭐     | ⭐     | ⭐⭐     |
-| Powerline     | ⭐         | ⭐              | ⭐           |          | ⭐⭐   | ⭐⭐🌟   |
-| Pure          | ⭐         | ⭐              |              |          |        |          |
+| Liquid Prompt | 🌟🌟🌟     | 🌟🌟🌟          | 🌟🌟🌟       | ☀️        | ⭐⭐   |          |
+| *ship         | ⭐⭐       | ⭐⭐            | 🌟🌟🌟       | 🌟🌟🌟   | ☀️      |          |
+| PowerLevel10k | ⭐⭐       | ☀️               | 🌟🌟🌟       | ⭐⭐     | ⭐⭐   | ☀️        |
+| Oh-My-Posh    | ☀️          | ⭐⭐            | ☀️            | ⭐⭐     | ☀️      | ⭐⭐     |
+| Powerline     | ☀️          | ☀️               | ☀️            |          | ⭐⭐   | 🌟🌟🌟   |
+| Pure          | ☀️          | ☀️               |              |          |        |          |
 
 The "Features" section below goes into details about how certain prompts supports some of those categories.
 
 
 # Design
 
+
+
 ## Focused: Essential Features are Essentials
 
 ## Seamless: It's About Time
+
+Powerlevel10k is fast.
+Starship is not faster than LP.
+
 
 ## Design Configurability
 
@@ -133,3 +142,7 @@ The "Features" section below goes into details about how certain prompts support
 
 # Conclusion: Which Prompt for Which Use?
 
+
+# To Usability and Beyond
+
+About prompt servers.
