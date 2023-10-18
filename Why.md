@@ -124,9 +124,69 @@ The "Features" section below goes into details about how certain prompts support
 
 # Design
 
+Each prompt system has an underlying culture, born from its history, that shows through its design.
+
+For instance, Powerline had a huge impact on the adoption of extra characters in "patched" fonts.
+Liquid Prompt targeted, right from the beginning, features close to the shell itself, along with having an emphasis on the design.
+On an other side, PowerLevel10k was born for being as fast as possible.
+Surprisingly, Starship also started with a promise of being fast, albeit it does not come close to PowerLevel10k (a good example of how languages are overestimated).
+It does, however, gathered a large community, which in turn provided *tons* of toolsets support.
+As a counter example, Pure started on the promise to be ascetic on the feature side, and sticked to the idea.
+
+
+## If You Feel Sexy, You Look Sexy
+
+As for the design, the canditate prompt systems can be spread in three categories:
+1) those arguing that simpler is better (Pure and *ship),
+2) those loving the classical "chevrons" look (Powerline and Oh-My-Posh),
+3) those paying extra attention to the design (Liquid Prompt and PowerLevel10k).
+
+The Pure team, for instance, makes a very clear statement that it is "pretty and minimal".
+And by *pretty*, it means "comes with the perfect prompt character"i (sic) and uses pastel colors.
+Its default look is pretty much obviously shared with Starship,
+even if it allows for some theme configuration using the *chevrons look* as well.
+In the documentation of this category of design,
+not much is said as to why stuff is displayed (or not).
+
+The second category follows more or less the same philosophy,
+only thinking that *pretty* is to have a colored *background* instead of foreground,
+the use of patched font for nicely separating *segments*,
+and to use *icons* everywhere.
+
+Of course, you will find prompt systems allowing
+for a certain amount of configuration of either the icons or the colors,
+allowing to reproduce one or the other style
+(Starship and Oh-My-Posh both provide themes in both styles,
+Liquid Prompt and PowerLevel10k have themes mimicking both of them).
+
+The last category, however, goes into more details when it comes to the *why*
+it shows things this or that way, and more generally allows for a more various set
+of themes.
+
+PowerLevel10k goes as far as providing a [configuration wizard](https://github.com/romkatv/powerlevel10k#configuration-wizard)
+to build up the theme that you prefer, combining several design features
+(number of lines, separator character, etc.)
+However, out of this nice setup, the overall design approach is to display
+whatever is to be displayed as flashy colored segments with icons.
+
+Liquid Prompt provides out-of-the-box themes, but has the
+[most diverse set](https://github.com/liquidprompt/liquidprompt/wiki/Themes#list-of-liquid-prompt-themes).
+Some of its themes have no counterpart in the others, and change a lot from the
+"series of segments" of all the other prompt systems.
+
+
+TODO -- Example: tmux support.
+
+
+
+
+
 
 
 ## Focused: Essential Features are Essentials
+
+
+
 
 ## Seamless: It's About Time
 
