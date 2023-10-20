@@ -142,7 +142,7 @@ As for the design, the canditate prompt systems can be spread in three categorie
 3) those paying extra attention to the design (Liquid Prompt and PowerLevel10k).
 
 The Pure team, for instance, makes a very clear statement that it is "pretty and minimal".
-And by *pretty*, it means "comes with the perfect prompt character"i (sic) and uses pastel colors.
+And by *pretty*, it means "comes with the perfect prompt character" (sic) and uses pastel colors.
 Its default look is pretty much obviously shared with Starship,
 even if it allows for some theme configuration using the *chevrons look* as well.
 In the documentation of this category of design,
@@ -166,8 +166,9 @@ of themes.
 PowerLevel10k goes as far as providing a [configuration wizard](https://github.com/romkatv/powerlevel10k#configuration-wizard)
 to build up the theme that you prefer, combining several design features
 (number of lines, separator character, etc.)
-However, out of this nice setup, the overall design approach is to display
-whatever is to be displayed as flashy colored segments with icons.
+However, out of the impressive technical capabilities,
+the overall design approach is to display whatever is to be displayed
+as flashy colored segments with icons.
 
 Liquid Prompt provides out-of-the-box themes, but has the
 [most diverse set](https://github.com/liquidprompt/liquidprompt/wiki/Themes#list-of-liquid-prompt-themes).
@@ -175,12 +176,97 @@ Some of its themes have no counterpart in the others, and change a lot from the
 "series of segments" of all the other prompt systems.
 
 
-TODO -- Example: tmux support.
+## One Segment To Rule Them all
+
+One interesting example of how the *design* approach matters
+is how Powerline and Liquid Prompt show to the user that they are in a multiplexer session
+(those are the only two having this feature).
+Terminal multiplexers are those system allowing to have multiple permanent sessions
+on a machine, and detach/attach them at will. Most reknown are screen and tmux.
+
+Powerline will display a colored *segment* displaying the number of tmux clients attached to the session.
+Liquid Prompt has split its support in two different informations:
+it will first display the number of *detached* sessions,
+and color the brackets enclosing the prompt core (user name, host, path)
+if it is currently within a multiplexer session.
+The visual clue is subtle, but if you think about it, it makes sense,
+as it is "around" what changes with the connection.
+There is no need to use a lot of space to constantly recall the user this information,
+which should be quite stable during a work session.
+
+Another example is how Starship and Liquid Prompt indicate when *sudo* is active.
+Starship will display an icon (of a wizard),
+while Liquid Prompt will change the color of the prompt mark,
+close to where the user is typing comands, since *sudo* credentials
+may dramatically impact their effect.
+
+The same kind of difference occurs when connecting via *SSH*:
+Starship displays yet another icon, aside from the hostname,
+Liquid Prompt will display the hostname with its own color.
+Both can show the hostname only if connected through SSH.
+Oh-My-Posh shows a segment with an icon, and
+PowerLevel10k will show both username and hostname under SSH,
+but they do not show if the user have been switched locally, like the others.
+
+The same approach goes for displaying writing rights or X support: Liquid Prompt
+changes the color of an existing character, while other prompts tend to add a new segment/icon.
+
+You probably starts to see the trend here: most of the prompts have been designed
+with the idea that some atomic state must be added to the list of states, or not.
+That is, they will tend to add a new segment (and/or icon) to the list of segments.
+Liquid Prompt may very well be the only one that has given some thoughts to the idea
+of maximizing the reuse of visual clues, and carefully locating them.
 
 
+## Strength Lies in Diversity, not Similarity
 
+Of course, a common claim among almost all prompt systems is that a lot of thing are *configurable*.
+A user may reorder what is displayed, and completely change the look and feel of their prompt.
+This shows in the diversity of the proposed themes.
 
+Here, Oh-My-Posh has gone into a lot of efforts to advertise a very large set of themes.
+Along with *ship prompts, they use a declarative configuration language that claims
+to be the simplest way to assemble a new theme.
 
+I see two problems around that idea, that seem to be very well spread among computer scientists,
+even far out of prompt configuration (think of build systems, for instance):
+1) the simplicity claim does not scale,
+2) it induces too much constraints and restrain innovation.
+
+The first problem is quite obvious if you try to interpret a fully charged prompt configuration,
+for instance this random one from [Oh-My-Posh/atomicBit](https://github.com/JanDeDobbeleer/oh-my-posh/blob/main/themes/atomicBit.omp.json):
+```
+<#ffffff>[</>{{ .HEAD }}{{ if .Staging.Changed }}<#00AA00> \u25cf {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#D75F00> \u25cf {{ .Working.String }}</>{{ end }}<#ffffff>]-</>"
+```
+What does it actually do? I actually don't know, and I don't really want to put the effort to understanding that.
+However, I can very well see the interest of doing the same as a Shell script, with commonly understood if/then statements,
+instead of a brackets soup reverse Polish notation.
+
+Now, just has it is a very hard problem to design good build systems
+(which are a mix of declarative and imperative programs),
+it is a very hard problem to design a prompt configuration system
+(for the very same reasons).
+So don't be too hard on the developers anyway, there is no silver bullet.
+
+The second problem shows in the diversity of themes people can produce *in practice*.
+The [list of themes available for Oh-My-Posh](https://ohmyposh.dev/docs/themes)
+is impressive.
+There is no doubt that the declarative approach motivates people to make themes.
+However, when browsing the long list, it is pretty obvious that *they all look alike*.
+Do not expect to have very different designs with those prompts,
+it's all *lists of colored segments*.
+
+Here, Liquid Prompt shows an interesting difference.
+You can reconfigure themes with the classical `key=value` approach,
+but more generally, themes are pure shell scripts arranging the available information.
+This allows for all kind of subtleties, most generally displaying any information
+in any form, for any combination of states,
+which is completely impossible to do efficiently with a declarative approach.
+
+TODO: this allows to combine presets/themes, configuring independently colors, locations and icons, for instance.
+
+This shows in the diversity of themes that Liquid Prompt is proposing.
+TODO
 
 
 ## Focused: Essential Features are Essentials
