@@ -263,10 +263,29 @@ This allows for all kind of subtleties, most generally displaying any informatio
 in any form, for any combination of states,
 which is completely impossible to do efficiently with a declarative approach.
 
-TODO: this allows to combine presets/themes, configuring independently colors, locations and icons, for instance.
+Incidentally, the approach used by Liquid Prompt allows
+to easily combine configurations (called *presets*).
+So that you can use one theme, and then use a preset
+to change some of its color (for instance if you have some colorblindness).
 
-This shows in the diversity of themes that Liquid Prompt is proposing.
-TODO
+The impact of the approach shows in the
+[diversity of themes that Liquid Prompt is proposing](https://github.com/liquidprompt/liquidprompt/wiki/Themes).
+There, it's not just about changing colors and icons, but the whole user experience can be impacted.
+For instance, the [GitCrux theme](https://github.com/nojhan/lp-gitcrux)
+shows the default theme, but adds visual hints about what Git commands may be
+useful given the state of the current repository.
+For that theme, Liquid Prompt is more a data provider, a *theme engine* that it uses for its own purpose.
+
+One can see some innovation in the [DotMatrix theme](https://github.com/nojhan/lp-dotmatrix),
+where some information is displayed not with icons/segments, but just with some *spaces*.
+For example, in Dotmatrix, when you are connected through SSH, a space is inserted between
+the terminal type (i.e. pure text or graphical session) and the user.
+The same goes for indicating a multiplexer session: a space is shown between the user and the hostname.
+The theme use the same idea for version control, and when some commits are waiting to be pushed (or pulled),
+spaces and arrow-like character are displayed.
+
+This kind of design would necessitate a complete refactoring of the theme engine in other prompt systems,
+but requires only a motivated developer knowing the shell on Liquid Prompt.
 
 
 ## Focused: Essential Features are Essentials
