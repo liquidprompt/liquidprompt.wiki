@@ -13,6 +13,12 @@ Our main conclusions are:
 This article is in two main parts: the first one introducing the subject and presenting the main assessments,
 and the second part going into details.
 
+*Disclaimer*: I am the original author of Liquid Prompt,
+and I will tend to explain here why I still think it is one of the bests prompts on the market.
+All of the compared prompt systems are good quality free software,
+so I will focus here on the usefulness of their feature set,
+rather than digging into code quality or ease of installation & configuration.
+
 
 # A Prompt Systems Comparison
 
@@ -51,9 +57,6 @@ For the purpose of this article, I only considered 7 prompts, among the most pop
 
 Note that the number of stars is not necessarily correlated with the age of the software.
 For instance, Liquid Prompt first started in 2010, while Powerlevel10k started in 2014 and Starship in 2019.
-
-*Disclaimer*: I am the original author of Liquid Prompt, and I will tend to explain here why I still think it is one of the bests prompts on the market.
-All of those prompt systems are good quality free software, so I will focus here on the usefulness of their feature set, rather than digging into code quality or ease of installation & configuration.
 
 
 ## What You Need is Information Design
@@ -217,6 +220,11 @@ That is, they will tend to add a new segment (and/or icon) to the list of segmen
 Liquid Prompt may very well be the only one that has given some thoughts to the idea
 of maximizing the reuse of visual clues, and carefully locating them.
 
+Essentially, most the prompts systems prioritize asking the question "did you know that?"
+(e.g. "did you know that you have Python version 3.14?")
+while Liquid Prompt prioritise telling "you should note that"
+(e.g. "you should note that it's time to pull").
+
 
 ## Strength Lies in Diversity, not Similarity
 
@@ -233,20 +241,56 @@ even far out of prompt configuration (think of build systems, for instance):
 1) the simplicity claim does not scale,
 2) it induces too much constraints and restrain innovation.
 
+
+### Simplicity Does Not Scale
+
 The first problem is quite obvious if you try to interpret a fully charged prompt configuration,
 for instance this random one from [Oh-My-Posh/atomicBit](https://github.com/JanDeDobbeleer/oh-my-posh/blob/main/themes/atomicBit.omp.json):
 ```
 <#ffffff>[</>{{ .HEAD }}{{ if .Staging.Changed }}<#00AA00> \u25cf {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#D75F00> \u25cf {{ .Working.String }}</>{{ end }}<#ffffff>]-</>"
 ```
-What does it actually do? I actually don't know, and I don't really want to put the effort to understanding that.
+I am not kidding, I picked this one because it is actually simpler than
+[the default one](https://ohmyposh.dev/docs/segments/git#sample-configuration).
+What does it actually do? I am not sure I would really want to put any effort understanding that.
 However, I can very well see the interest of doing the same as a Shell script, with commonly understood if/then statements,
 instead of a brackets soup reverse Polish notation.
+
+My guess is that, in Liquid Prompt, this would look like (not tested, just here for giving an idea):
+```
+    LP_COLOR_CHANGES=$GREEN
+    LP_COLOR_COMMITS=$MAGENTA
+    
+    lp_git=""
+    if _lp_vcs_head_status; then
+        lp_git+="$lp_vcs_head_status"
+    fi
+    if _lp_vcs_unstaged_lines; then
+        ret=$?
+        if (( ret == 0 )); then
+            lp_git+="$LP_COLOR_CHANGES ○+$lp_vcs_unstaged_i_lines/-$lp_vcs_unstaged_d_lines"
+        elif (( ret == 1 )); then
+            lp_git+="$LP_COLOR_CHANGES ○+0/-0"
+        fi
+    fi
+    if _lp_vcs_commits_off_remote; then
+        if [[ "$lp_vcs_commit_ahead" -ne "0" || "$lp_vcs_commit_behind" -ne "0" ]]; then
+            lp_git+="$LP_COLOR_COMMITS ○+$lp_vcs_commit_ahead$NO_COL/$LP_COLOR_COMMITS_BEHIND-$lp_vcs_commit_behind$NO_COL"
+        fi
+    fi
+```
+Note also how the logic of displaying (or not) is decoupled from the coloring scheme.
+Now, this may not seem *simpler* to you, but at least you can read it without having a headache,
+and it seems to me that you can adapt it more easily to a larger set of use-cases,
+and it has a finer granularity on the information it can display.
 
 Now, just has it is a very hard problem to design good build systems
 (which are a mix of declarative and imperative programs),
 it is a very hard problem to design a prompt configuration system
 (for the very same reasons).
 So don't be too hard on the developers anyway, there is no silver bullet.
+
+
+### Declaration Against Innovation
 
 The second problem shows in the diversity of themes people can produce *in practice*.
 The [list of themes available for Oh-My-Posh](https://ohmyposh.dev/docs/themes)
@@ -277,18 +321,25 @@ useful given the state of the current repository.
 For that theme, Liquid Prompt is more a data provider, a *theme engine* that it uses for its own purpose.
 
 One can see some innovation in the [DotMatrix theme](https://github.com/nojhan/lp-dotmatrix),
-where some information is displayed not with icons/segments, but just with some *spaces*.
-For example, in Dotmatrix, when you are connected through SSH, a space is inserted between
-the terminal type (i.e. pure text or graphical session) and the user.
+where some information is displayed not with icons/segments, but just with some *directed spaces*.
+For example, in Dotmatrix, when you are connected through SSH, a space surrounded with left
+arrows is inserted between the terminal type (i.e. pure text or graphical session) and the user.
 The same goes for indicating a multiplexer session: a space is shown between the user and the hostname.
-The theme use the same idea for version control, and when some commits are waiting to be pushed (or pulled),
-spaces and arrow-like character are displayed.
+The theme use the same idea for version control, and when some commits are waiting to be pushed
+(spaced arrows to the left —where the server is)
+or pulled (spaced arrows to the right —were you are).
 
 This kind of design would necessitate a complete refactoring of the theme engine in other prompt systems,
 but requires only a motivated developer knowing the shell on Liquid Prompt.
 
 
-## Focused: Essential Features are Essentials
+# Features
+
+Design is good and all, but at the end of the day,
+a software should have the features that matters.
+
+
+## Essential Features are Essentials
 
 
 
