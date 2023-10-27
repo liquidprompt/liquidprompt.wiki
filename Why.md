@@ -20,7 +20,7 @@ so I will focus here on the usefulness of their feature set,
 rather than digging into code quality or ease of installation & configuration.
 
 
-# A Prompt Systems Comparison
+# An Opiniated Prompt Systems Comparison
 
 ## What is a Prompt?
 
@@ -268,8 +268,6 @@ My guess is that, in Liquid Prompt, this would look like (not tested, just here 
         ret=$?
         if (( ret == 0 )); then
             lp_git+="$LP_COLOR_CHANGES ○+$lp_vcs_unstaged_i_lines/-$lp_vcs_unstaged_d_lines"
-        elif (( ret == 1 )); then
-            lp_git+="$LP_COLOR_CHANGES ○+0/-0"
         fi
     fi
     if _lp_vcs_commits_off_remote; then
@@ -336,29 +334,176 @@ but requires only a motivated developer knowing the shell on Liquid Prompt.
 # Features
 
 Design is good and all, but at the end of the day,
-a software should have the features that matters.
+a software should have the features that matter.
+The prompt systems considered here have taken very different approaches.
+
+To get into the details of features, I listed all the features that each prompt
+system had, and then checked which ones also support them.
+Then I evaluated the quality of this support:
+
+0) no support,
+1) basic support and design,
+2) good feature set, but poor ergonomics,
+3) good feature set and ergonomics.
+
+Results are given in the following table, and thoughts about what that means
+in the following sections.
+
+In this table, the numbers in cells figure the level of quality of the feature.
+Popularity is the sum of levels in the row.
+"Support" lines are the sum of levels in the column, for each category section.
+Category sections are sorted from top to bottom based on their average popularity.
+Projects are sorted from left to right, based on their support score in the *essentials* section.
+
+![A long table showing various features as rows, and prompt systems as columns. Each cell shows a colored number.](https://liquidprompt.readthedocs.io/en/latest/_images/prompts_comparison.svg)
+
+The following sections will discuss some of the feature sets shown in this table
+and how the prompt systems compares.
 
 
 ## Essential Features are Essentials
 
+The shell is quite an old piece of software.
+Old in a good way: it has been tested and upgraded to match a level of quality
+that allows for efficient work.
+Moreover, it is quite probable that most of your time is spent working
+on a few categories of tasks: developer, sysadmin, devops, data analyst, or any
+variant of those flavors.
+Whatever your tasks, you would probably benefit from knowing (and using)
+the power user features set.
+If you are reading this article this far, chances are that you are happy using
+the shell and either are a power user, or an aspiring one.
+
+The prompt system's primary task is to display some kind of *state* related to
+the machine, shell/environment, or directory at hand.
+The most important states would also be either the ones provided by the shell
+itself, or the ones that may hinder your work with it (probably the computer
+state itself).
+Those features are *essentials*, and they should have first-class citizenship
+in the prompt.
+
+In the table above, I separated the machine and shell-related features in two
+categories: *essentials* and the *miscellaneous* features.
+The miscellaneous category host the network-related features, because they are
+notoriously crippled with all kind of pitfalls.
+For instance, if you think you can easily interpret your IP address,
+out of any context just by asking nicely, think again.
+I also put the "dir stack" feature (those `pushd` and `popd` commands)
+there, because it is not much used among shell users.
+This is a pitty, because it is a powerfull feature, but life is hard.
+I also put [direnv](https://direnv.net) there.
+While this is not a core shell feature (this is an external software afterall),
+it is very close to its core features anyway and I thought it deserved more
+than the "dev context" category.
+
+In our table, the prompt systems are sorted by how well they support those
+essential features.
+It should be pretty obvious that Liquid Prompt as the best support, by far.
+The other prompts nicely scale down, with Starship having a good support,
+albeit with some questionable ergonomics choices (as seen in the "Design" section),
+followed by Oh-My-Posh and Powerlevel10k, both with average support and
+overall poor ergonomics.
+Pure have poor support *by design*, so this cannot be kept against it,
+but if you are a power user rather than a ascetic user, you may have a strong
+opinion about this choice.
 
 
+## Take Care of the Environment
 
-## Seamless: It's About Time
+For devops tasks, one feature that is crucial is to know what software context
+you are currently dealing with.
+Of course, this has to be split into the support of this or that software.
+There is two general categories related to that: softwares that manipulate
+the current configuration of your session (proper *virtual environments*),
+and the current *version* of any tool related to the task at hand (*toolset*).
+If you are playing with containers all day long, you will love those features
+(once you found a way to install the prompt there).
 
-Powerlevel10k is fast.
-Starship is not faster than LP.
+For the "environments" category, the support is quite sparse among
+the main competitors (Liquid Prompt, *ship, and PowerLevel10k),
+with Starship having the best overall support and ergonomics.
+Oh-My-Posh is a little bit behind, and Powerline almost nowhere.
+Pure, as usual, decided to not support that kind of stuff.
+
+But the real split is in the "toolset" category, with Pure and
+Powerline having decided not to support this kind of features,
+Liquid Prompt supporting two tools only,
+and *ship, Oh-My-Posh and PowerLevel10k betting on it like hell.
+Among them, Starship is the clear winner, with an impressive list of supported
+tools.
+
+However, this category is prone to having a very limited user experience,
+with each feature being reduced to "just display the icon/version".
+For most of them (like programming languages), this can easily be understood,
+since there is not much to warn against anyway.
+For others (like build systems), I think prompt systems can do better.
+
+Overall, I am not completely convinced that this feature set is really important
+enough to cripple the prompt with icons and numbers, but since Starship seems to
+judge it crucial, there is surely some use cases for it out there.
+
+As a side note, one can see that Starship claims to be "minimal" on its homepage,
+which does not quite match the level of support it has for toolsets… but anyway.
 
 
-## Design Configurability
+## It's About Time
 
+A feature that is constantly discussed by users is the *speed* of the prompt.
+That is, the time taken to display it after having ran a command.
 
-# Features
+Now, you may think that this is a *very* important feature,
+and that no compromise should be made in that matter.
+I have a sligthly different point of view.
+
+The shell is a *command* interface.
+That is: you type enter, then look at the result of the command you entered,
+then think about the next one.
+Chances are that you almost never frenetically type enter after a
+command that was very fast to produce its output.
+You type, you think, you type the next command.
+You don't need the latency of a first person shooter.
+
+Of course, there is a threshold above which latency of display starts to produce
+friction.
+The PowerLevel10k author
+[discuss in great extents what is indistinguishable from no latency](https://github.com/romkatv/zsh-bench#how-fast-is-fast),
+which gives you an idea of the smallest latency you may notice,
+but not quite what you would actually tolerate in a typical session.
+
+For this feature, there is a clear winner: PowerLevel10k is incredibly fast.
+It went to great extents to reduce its latency, and managed some very impressive
+technical *tours de force*, like displaying slow prompt elements on-the-fly.
+This also explains for a large part why it supports only Zsh.
+
+I can see the benefit of reducing the friction of having to wait for typing,
+but I think one often overestimate the interest of ultra-low latency, when the
+price to pay is that the information of interest may actually not be displayed
+when you need to think about it anyway.
+
+An interesting fact around latency is the curious claim that Starship is making
+about it.
+On their homepage, they claim that Starship is "blazing fast",
+because it is programmed in Rust, which "brings the best-in-class speed".
+This does not quite stands a real-life comparison.
+Not only is Starship ridiculously slow against PowerLevel10k,
+but it is also slower than Liquid Prompt or Oh-My-Posh in most simple use cases!
+
+[romkatv explains it in his study](https://github.com/romkatv/zsh-bench#prompt):
+"Starship is implemented as an external binary,
+so it has to pay the price of at least one additional fork+exec on every command
+compared to native zsh prompts. One fork+exec cannot account for the high lag
+starship exhibits, so what gives? Under the benchmark conditions starship
+clones 158 times! That's costly."
+That may be counter intuitive to most, but the language is far from being
+the most important aspect of programming.
 
 
 # Conclusion: Which Prompt for Which Use?
 
+TODO: A decision tree for prompts.
+
 
 # To Usability and Beyond
 
-About prompt servers.
+TODO: About prompt servers.
+
