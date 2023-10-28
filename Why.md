@@ -4,23 +4,25 @@
 If you use the command line, you would most certainly benefit from using a good prompt system instead of the default one.
 Among the seven most known prompt systems, some have a better design and some better supports certain features.
 
-Our main conclusions are:
+The main conclusions are:
 
 - If you are looking for the design providing the best overall user experience, you should probably use Liquid Prompt.
-- If speed is of the utmost importance, you should bet on PowerLevel10k.
-- If you are a devops juggling with containers, Starship seems to be the best option for you.
+- If low latency is more important to you than features, you should bet on PowerLevel10k.
+- If you are a devops juggling with toolsets identification, Starship seems to be the best option for you.
 
-This article is in two main parts: the first one introducing the subject and presenting the main assessments,
-and the second part going into details.
-
-*Disclaimer*: I am the original author of Liquid Prompt,
-and I will tend to explain here why I still think it is one of the bests prompts on the market.
-All of the compared prompt systems are good quality free software,
-so I will focus here on the usefulness of their feature set,
-rather than digging into code quality or ease of installation & configuration.
+This article is divided in two main parts: the first one introduces the subject and presents the main assessments,
+and the second part going into details about designs and features.
+The conclusion gives advices about which prompt to choose, and opens up some ideas on the future of prompt systems.
 
 
 # An Opiniated Prompt Systems Comparison
+
+*Disclaimer*: I am the original author of Liquid Prompt,
+and I will tend to explain here why I still think it is one of the bests prompts on the market.
+All of the compared prompt systems are good free software,
+so I will focus here on the usefulness of their feature set,
+rather than digging into code quality or ease of installation.
+
 
 ## What is a Prompt?
 
@@ -28,22 +30,22 @@ There are two kind of computer scientists: those who use the command line, and t
 Even developers who embrace highly integrated development interfaces have some kind of terminal available in one of their pane.
 Like it or not, the shell is a core part of everyday life for most of the people expecting their computer to work for them.
 
-Now, the shell actually have access to *a lot* of information about the computer.
-And many of this information is about the current state of the work environment, which is of the highest interest for the user.
-However, by default the shell only shows very few information if you do not ask specifically for it.
-And the only location on the screen available for the permanent display of anything is the "prompt".
+Now, the shell actually has access to *a lot* of information about the computer.
+And most of this information is about the current state of the work environment, which is of the highest interest to the user.
+However, by default the shell only shows very little information unless you ask specifically for it.
+Furthermore, the only location on the screen available for the permanent display of anything is the "prompt".
 
 The prompt is this string of characters displayed right in front of the line where you type your commands.
 In the most common default configuration, it displays only three information: the user, the hostname and the path —`user@hostname:path$ `.
 
 But it may display more! And this is actually the objective of prompt systems.
-Those "prompts" (to be short) actually add many information to this area of the command line.
+Those "prompts" (to be short) actually add a lot of information to this area of the command line.
 For example, the most classical feature is to display the state of the Git repository the user is in.
 
 
 ## The Contestants
 
-As is usual with software that target power users, the market is highly fragmented: there are a ton of available prompt systems.
+As is usual with software that target power users, the market is highly fragmented: there is a ton of available prompt systems.
 A lot of people seem to enjoy programming their prompt from scratch and drop it on Github.
 
 For the purpose of this article, I only considered 7 prompts, among the most popular, as per the number of fan articles seen by Google and as per stars on Github:
@@ -53,7 +55,7 @@ For the purpose of this article, I only considered 7 prompts, among the most pop
 - [Powerline](https://github.com/powerline/powerline), coming from status lines,
 - [Pure](https://github.com/sindresorhus/pure), the surprisingly successful minimal one,
 - [Oh-My-Posh](https://ohmyposh.dev), the portable one,
-- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder (historically the first to appear).
+- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the eldest (historically the first to appear).
 
 Note that the number of stars is not necessarily correlated with the age of the software.
 For instance, Liquid Prompt first started in 2010, while Powerlevel10k started in 2014 and Starship in 2019.
@@ -71,7 +73,7 @@ More precisely, a good prompt is a prompt which is:
 - **focused**: it targets states that are actually useful to the user *during a work session*,
 - **seamless**: it does not product friction with the user workflow,
 - **scoped**: it targets states that can change by themselves or be changed by the user,
-- **measured**: it embraces the fact that some states change less often than others (and thus it avoids being just a collection of states that only rarely change),
+- **measured**: it embraces the fact that some states change less often than others (and thus avoids being just a collection of states that only rarely change),
 - **accentuated**: it makes more visible the feedback for more important state changes, while not polluting the visibility of stable/anecdotal states,
 - **configurable**: be easy to immediately adapt the display of information, if needed.
 
@@ -122,7 +124,7 @@ My assessment of the overall support of each feature sets is summarized in the f
 | Powerline     | ☀️          | ☀️               | ☀️            |          | ⭐⭐   | 🌟🌟🌟   |
 | Pure          | ☀️          | ☀️               |              |          |        |          |
 
-The "Features" section below goes into details about how certain prompts supports some of those categories.
+The "Features" section below goes into details about how some prompts support some of those categories.
 
 
 # Design
@@ -133,7 +135,7 @@ For instance, Powerline had a huge impact on the adoption of extra characters in
 Liquid Prompt targeted, right from the beginning, features close to the shell itself, along with having an emphasis on the design.
 On an other side, PowerLevel10k was born for being as fast as possible.
 Surprisingly, Starship also started with a promise of being fast, albeit it does not come close to PowerLevel10k (a good example of how languages are overestimated).
-It does, however, gathered a large community, which in turn provided *tons* of toolsets support.
+It does, however, gather a large community, which in turn provides *tons* of toolsets support.
 As a counter example, Pure started on the promise to be ascetic on the feature side, and sticked to the idea.
 
 
@@ -173,7 +175,7 @@ However, out of the impressive technical capabilities,
 the overall design approach is to display whatever is to be displayed
 as flashy colored segments with icons.
 
-Liquid Prompt provides out-of-the-box themes, but has the
+Liquid Prompt provides out-of-the-box themes and has the
 [most diverse set](https://github.com/liquidprompt/liquidprompt/wiki/Themes#list-of-liquid-prompt-themes).
 Some of its themes have no counterpart in the others, and change a lot from the
 "series of segments" of all the other prompt systems.
@@ -256,6 +258,7 @@ However, I can very well see the interest of doing the same as a Shell script, w
 instead of a brackets soup reverse Polish notation.
 
 My guess is that, in Liquid Prompt, this would look like (not tested, just here for giving an idea):
+
 ```
     LP_COLOR_CHANGES=$GREEN
     LP_COLOR_COMMITS=$MAGENTA
@@ -276,6 +279,7 @@ My guess is that, in Liquid Prompt, this would look like (not tested, just here 
         fi
     fi
 ```
+
 Note also how the logic of displaying (or not) is decoupled from the coloring scheme.
 Now, this may not seem *simpler* to you, but at least you can read it without having a headache,
 and it seems to me that you can adapt it more easily to a larger set of use-cases,
@@ -323,7 +327,7 @@ where some information is displayed not with icons/segments, but just with some 
 For example, in Dotmatrix, when you are connected through SSH, a space surrounded with left
 arrows is inserted between the terminal type (i.e. pure text or graphical session) and the user.
 The same goes for indicating a multiplexer session: a space is shown between the user and the hostname.
-The theme use the same idea for version control, and when some commits are waiting to be pushed
+The theme uses the same idea for version control, and when some commits are waiting to be pushed
 (spaced arrows to the left —where the server is)
 or pulled (spaced arrows to the right —were you are).
 
@@ -403,7 +407,7 @@ The other prompts nicely scale down, with Starship having a good support,
 albeit with some questionable ergonomics choices (as seen in the "Design" section),
 followed by Oh-My-Posh and Powerlevel10k, both with average support and
 overall average ergonomics.
-Pure have poor support *by design*, so this cannot be kept against it,
+Pure has poor support *by design*, so this cannot be kept against it,
 but if you are a power user rather than a ascetic user, you may have a strong
 opinion about this choice.
 
@@ -516,7 +520,7 @@ Pure, if it's not for signaling that you position yourself as aligned with
 its narrative (i.e. believe in "one size does fit all",
 or "I don't really use the shell anyway").
 Most of the other contenders have themes reproducing its (absence of) feature set,
-and even proposing to have the very same style, only supporting more uses cases
+and even proposing to have the very same style, only supporting more use cases
 (other version systems, more alerts about the computer's state, etc.)
 
 Similarly, Powerline is probably of not much use out of its core market, which
@@ -544,7 +548,7 @@ It has an average support of each feature categories, but has worked real
 hard to provide an ultra-low latency between two commands.
 I am not sure this is worth the reduced features set and portability,
 given that I am very rarely annoyed by big latencies when they occur
-in other systems, but your mileage may vary.
+in other prompt systems, but your mileage may vary.
 It nonetheless has a couple of very modern and innovative design choices,
 which I very much like, even if I feel that they are more impressive technical
 sparkles than really useful design anchored in the user experience.
@@ -555,28 +559,26 @@ Whether or not this would be useful to you is a matter of how often
 you juggle with complex DevOps tasks.
 As a research engineer, I constantly juggle with a very diverse set of tasks,
 so I am more appealed by systems that cover well the core features of the shell
-than listing versions, but I guess this can be criticized.
+than listing versions, but I guess this can be discussed.
 Anyway, if you require portability to PowerShell, Starship is a safe choice.
 Also keep in mind that its claims about latency are exagerated.
 
 While being the oldest of all, Liquid Prompt is also the less known.
 However, it has the best support of essential features.
-I would also claim that is has paid the more attention to its design,
+I would also claim that it has paid the more attention to its design,
 allowing for very dense prompts, for instance.
 It also has an awesome configurability which allowed for very original themes,
 in terms of user experience.
-
-
-## Which Prompt for Which Use?
-
-TODO: A decision tree for prompts.
+It is probably the prompt that will serves the largest set of
+use cases and users, especially people wanting to *learn* the shell
+by experiencing all its features.
 
 
 ## To Usability and Beyond
 
 This article gave you some opinions based on a snapshot analysis of a market
 which continues to evolve.
-As such, it is only a point in time and van very well be made obsolete by a
+As such, it is only a point in time and can very well be made obsolete by a
 sudden change in the activity of one or the other project.
 
 Along the history of prompt systems, all of them decoupled the gathering
@@ -592,7 +594,7 @@ Starship would probably not have had its impressive toolset support if it
 wasn't for its clean and modular codebase.
 
 At the same time, liquid Prompt put great effort in allowing themes to decide
-a lot what and --more crucially-- *how* and *when* to display, going farther
+a lot what and ---more importantly--- *how* and *when* to display, going farther
 than thinking of theme as mere configurations.
 
 I think those three trends converge to the idea of a prompt *service*,
