@@ -2,13 +2,13 @@
 # TL;DR: Abstract
 
 If you use the command line, you would most certainly benefit from using a good prompt system instead of the default one.
-Among the seven most known prompt systems, some have a better design and some better supports certain features.
+Among the seven most known prompt systems, some have a better design and some better support certain features.
 
 The main conclusions are:
 
-- If you are looking for the design providing the best overall user experience, you should probably use Liquid Prompt.
-- If low latency is more important to you than features, you should bet on PowerLevel10k.
-- If you are a devops juggling with toolsets identification, Starship seems to be the best option for you.
+- If you are looking for the design providing the best overall user experience, you should probably use [Liquid Prompt](https://github.com/nojhan/liquidprompt).
+- If low latency is more important to you than features, you should bet on [PowerLevel10k](https://github.com/romkatv/powerlevel10k).
+- If you are a devops juggling with toolsets identification, [Starship](https://github.com/starship/starship) seems to be the best option for you.
 
 This article is divided in two main parts: the first one introduces the subject and presents the main assessments,
 and the second part going into details about designs and features.
@@ -17,8 +17,12 @@ The conclusion gives advices about which prompt to choose, and opens up some ide
 
 # An Opiniated Prompt Systems Comparison
 
-*Disclaimer*: I am the original author of Liquid Prompt,
-and I will tend to explain here why I still think it is one of the bests prompts on the market.
+**Disclaimer**: I am the original author of Liquid Prompt.
+At first, I did this extensive study wondering whether or not
+I should keep interest on Liquid Prompt or switch to another system.
+I will tend here to explain here why I still think it is one of
+the bests prompts on the market.
+
 All of the compared prompt systems are good free software,
 so I will focus here on the usefulness of their feature set,
 rather than digging into code quality or ease of installation.
@@ -574,7 +578,7 @@ use cases and users, especially people wanting to *learn* the shell
 by experiencing all its features.
 
 
-## To Usability and Beyond
+## To Service and Beyond
 
 This article gave you some opinions based on a snapshot analysis of a market
 which continues to evolve.
@@ -587,6 +591,9 @@ And gathering data is the costliest operation, which gathers all the attention
 when the runtime needs to be optimized.
 PowerLevel10k, for instance, completely decoupled the two operations,
 which now run in parallel coroutines.
+Its author even implemented a precursor
+[Git status service](https://github.com/romkatv/gitstatus),
+which greatly helps speeding up prompts.
 
 Another interesting trend is to decouple the gathering of data into atomic
 pieces of softwares, like plugins.
@@ -594,17 +601,19 @@ Starship would probably not have had its impressive toolset support if it
 wasn't for its clean and modular codebase.
 
 At the same time, liquid Prompt put great effort in allowing themes to decide
-a lot what and ---more importantly--- *how* and *when* to display, going farther
-than thinking of theme as mere configurations.
+a lot what and (more importantly) *how* and *when* to display, going farther
+than thinking of themes as mere configurations.
 
 I think those three trends converge to the idea of a prompt *service*,
 where the server is responsible of the data gathering and caching,
 while the client is responsible for articulating this information in a way
-that is useful for the user.
+that is useful for the user (not just *displaying* it).
 
 The idea has been explored here and there, to my knowledge most notably
-by Liquid Prompt developers, with projects such as AngelPS1 and MOST.
-If you like it, the Liquid Prompt maintener has started a conversation about it,
+by Liquid Prompt developers, with projects such as
+Dolmen's [AngelPS1](https://github.com/dolmen/angel-PS1)
+and Rycieos' [MOST](https://github.com/Rycieos/most).
+If you like it, the Liquid Prompt maintener has started a
+[conversation about "theme engines"](https://github.com/liquidprompt/liquidprompt/discussions/786),
 do not hesitate to join and participate to forging the future of prompt systems.
 
-TODO: links
