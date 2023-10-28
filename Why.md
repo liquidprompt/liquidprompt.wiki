@@ -53,7 +53,7 @@ For the purpose of this article, I only considered 7 prompts, among the most pop
 - [Powerline](https://github.com/powerline/powerline), coming from status lines,
 - [Pure](https://github.com/sindresorhus/pure), the surprisingly successful minimal one,
 - [Oh-My-Posh](https://ohmyposh.dev), the portable one,
-- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder (historically the first to appear().
+- [Liquid Prompt](https://github.com/nojhan/liquidprompt), the elder (historically the first to appear).
 
 Note that the number of stars is not necessarily correlated with the age of the software.
 For instance, Liquid Prompt first started in 2010, while Powerlevel10k started in 2014 and Starship in 2019.
@@ -335,7 +335,7 @@ but requires only a motivated developer knowing the shell on Liquid Prompt.
 
 Design is good and all, but at the end of the day,
 a software should have the features that matter.
-The prompt systems considered here have taken very different approaches.
+You know, for actually having something to display.
 
 To get into the details of features, I listed all the features that each prompt
 system had, and then checked which ones also support them.
@@ -355,10 +355,10 @@ Popularity is the sum of levels in the row.
 Category sections are sorted from top to bottom based on their average popularity.
 Projects are sorted from left to right, based on their support score in the *essentials* section.
 
-![A long table showing various features as rows, and prompt systems as columns. Each cell shows a colored number.](https://liquidprompt.readthedocs.io/en/latest/_images/prompts_comparison.svg)
-
 The following sections will discuss some of the feature sets shown in this table
 and how the prompt systems compares.
+
+![A long table showing various features as rows, and prompt systems as columns. Each cell shows a colored number.](https://liquidprompt.readthedocs.io/en/latest/_images/prompts_comparison.svg)
 
 
 ## Essential Features are Essentials
@@ -370,7 +370,7 @@ Moreover, it is quite probable that most of your time is spent working
 on a few categories of tasks: developer, sysadmin, devops, data analyst, or any
 variant of those flavors.
 Whatever your tasks, you would probably benefit from knowing (and using)
-the power user features set.
+the "power user" features set.
 If you are reading this article this far, chances are that you are happy using
 the shell and either are a power user, or an aspiring one.
 
@@ -402,7 +402,7 @@ It should be pretty obvious that Liquid Prompt as the best support, by far.
 The other prompts nicely scale down, with Starship having a good support,
 albeit with some questionable ergonomics choices (as seen in the "Design" section),
 followed by Oh-My-Posh and Powerlevel10k, both with average support and
-overall poor ergonomics.
+overall average ergonomics.
 Pure have poor support *by design*, so this cannot be kept against it,
 but if you are a power user rather than a ascetic user, you may have a strong
 opinion about this choice.
@@ -456,7 +456,7 @@ and that no compromise should be made in that matter.
 I have a sligthly different point of view.
 
 The shell is a *command* interface.
-That is: you type enter, then look at the result of the command you entered,
+That is: you type, enter, then look at the result of the command,
 then think about the next one.
 Chances are that you almost never frenetically type enter after a
 command that was very fast to produce its output.
@@ -464,36 +464,38 @@ You type, you think, you type the next command.
 You don't need the latency of a first person shooter.
 
 Of course, there is a threshold above which latency of display starts to produce
-friction.
-The PowerLevel10k author
-[discuss in great extents what is indistinguishable from no latency](https://github.com/romkatv/zsh-bench#how-fast-is-fast),
+friction. The PowerLevel10k author
+[discuss in great details what is indistinguishable from no latency](https://github.com/romkatv/zsh-bench#how-fast-is-fast),
 which gives you an idea of the smallest latency you may notice,
 but not quite what you would actually tolerate in a typical session.
 
-For this feature, there is a clear winner: PowerLevel10k is incredibly fast.
+From this point of view, there is a clear winner: PowerLevel10k is incredibly fast.
 It went to great extents to reduce its latency, and managed some very impressive
 technical *tours de force*, like displaying slow prompt elements on-the-fly.
 This also explains for a large part why it supports only Zsh.
 
-I can see the benefit of reducing the friction of having to wait for typing,
+I can see the benefit of reducing the friction of having to wait for typing;
 but I think one often overestimate the interest of ultra-low latency, when the
 price to pay is that the information of interest may actually not be displayed
-when you need to think about it anyway.
+when you need to think about it.
 
 An interesting fact around latency is the curious claim that Starship is making
 about it.
 On their homepage, they claim that Starship is "blazing fast",
 because it is programmed in Rust, which "brings the best-in-class speed".
-This does not quite stands a real-life comparison.
-Not only is Starship ridiculously slow against PowerLevel10k,
-but it is also slower than Liquid Prompt or Oh-My-Posh in most simple use cases!
+This does not quite stands the real-life comparison.
+Not only is Starship a lot slower than PowerLevel10k,
+but it is also slower than Liquid Prompt —written in pure shell script—
+in most simple use cases!
+Oh-My-Posh —written in Go— does not make the same kind of claim, for instance.
 
-[romkatv explains it in his study](https://github.com/romkatv/zsh-bench#prompt):
-"Starship is implemented as an external binary,
-so it has to pay the price of at least one additional fork+exec on every command
-compared to native zsh prompts. One fork+exec cannot account for the high lag
-starship exhibits, so what gives? Under the benchmark conditions starship
-clones 158 times! That's costly."
+[Romkatv explains it in his study](https://github.com/romkatv/zsh-bench#prompt):
+> "Starship is implemented as an external binary,
+> so it has to pay the price of at least one additional fork+exec on every command
+> compared to native zsh prompts. One fork+exec cannot account for the high lag
+> starship exhibits, so what gives? Under the benchmark conditions starship
+> clones 158 times! That's costly."
+
 That may be counter intuitive to most, but the language is far from being
 the most important aspect of programming.
 
