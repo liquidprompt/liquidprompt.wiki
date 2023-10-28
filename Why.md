@@ -500,12 +500,109 @@ That may be counter intuitive to most, but the language is far from being
 the most important aspect of programming.
 
 
-# Conclusion: Which Prompt for Which Use?
+# Conclusion
+
+If you go into sufficiently many details, you can probably always argue that
+this or that prompt system would be the best for this very specific use.
+With the information given in this article, I hope you can decide for yourself.
+Now, if you would prefer an overall assessment, I think it is clear that there
+are a couple of prompt systems which fit better a few major use cases.
+
+
+## Some are Out
+
+First, I think it is safe to argue that there is very few interest in choosing
+Pure, if it's not for signaling that you position yourself as aligned with
+its narrative (i.e. believe in "one size does fit all",
+or "I don't really use the shell anyway").
+Most of the other contenders have themes reproducing its (absence of) feature set,
+and even proposing to have the very same style, only supporting more uses cases
+(other version systems, more alerts about the computer's state, etc.)
+
+Similarly, Powerline is probably of not much use out of its core market, which
+is to produce status lines. And even, the other prompts can usually provide much
+more information for doing so, apart from some specific online services.
+
+Additionally, Spaceship can also safely be set aside, given that it has been
+superseeded by Starship, which supports more features (unless you would need
+some very specific toolset identification, see the table above).
+
+After much hesitations, I decided to set aside Oh-My-Posh as well.
+This is not easy, given that it is quite good on almost all of the
+evaluation criteria I developed in this article, which is a quite an
+achievement already. But here lies its default: it is *only* average
+everywhere.
+
+
+## Some are In
+
+That leaves us with Liquid Prompt, Starship and PowerLevel10k.
+
+PowerLevel10k is the most popular (as per Github stars metric)
+and is the obvious choice if you care more about latency than about features.
+It has an average support of each feature categories, but has worked real
+hard to provide an ultra-low latency between two commands.
+I am not sure this is worth the reduced features set and portability,
+given that I am very rarely annoyed by big latencies when they occur
+in other systems, but your mileage may vary.
+It nonetheless has a couple of very modern and innovative design choices,
+which I very much like, even if I feel that they are more impressive technical
+sparkles than really useful design anchored in the user experience.
+
+Starship is not far behind in terms of stars, and obvioulsy shines in supporting
+toolsets identification.
+Whether or not this would be useful to you is a matter of how often
+you juggle with complex DevOps tasks.
+As a research engineer, I constantly juggle with a very diverse set of tasks,
+so I am more appealed by systems that cover well the core features of the shell
+than listing versions, but I guess this can be criticized.
+Anyway, if you require portability to PowerShell, Starship is a safe choice.
+Also keep in mind that its claims about latency are exagerated.
+
+While being the oldest of all, Liquid Prompt is also the less known.
+However, it has the best support of essential features.
+I would also claim that is has paid the more attention to its design,
+allowing for very dense prompts, for instance.
+It also has an awesome configurability which allowed for very original themes,
+in terms of user experience.
+
+
+## Which Prompt for Which Use?
 
 TODO: A decision tree for prompts.
 
 
-# To Usability and Beyond
+## To Usability and Beyond
 
-TODO: About prompt servers.
+This article gave you some opinions based on a snapshot analysis of a market
+which continues to evolve.
+As such, it is only a point in time and van very well be made obsolete by a
+sudden change in the activity of one or the other project.
 
+Along the history of prompt systems, all of them decoupled the gathering
+of the data and their display.
+And gathering data is the costliest operation, which gathers all the attention
+when the runtime needs to be optimized.
+PowerLevel10k, for instance, completely decoupled the two operations,
+which now run in parallel coroutines.
+
+Another interesting trend is to decouple the gathering of data into atomic
+pieces of softwares, like plugins.
+Starship would probably not have had its impressive toolset support if it
+wasn't for its clean and modular codebase.
+
+At the same time, liquid Prompt put great effort in allowing themes to decide
+a lot what and --more crucially-- *how* and *when* to display, going farther
+than thinking of theme as mere configurations.
+
+I think those three trends converge to the idea of a prompt *service*,
+where the server is responsible of the data gathering and caching,
+while the client is responsible for articulating this information in a way
+that is useful for the user.
+
+The idea has been explored here and there, to my knowledge most notably
+by Liquid Prompt developers, with projects such as AngelPS1 and MOST.
+If you like it, the Liquid Prompt maintener has started a conversation about it,
+do not hesitate to join and participate to forging the future of prompt systems.
+
+TODO: links
