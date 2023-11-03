@@ -62,9 +62,8 @@ For the purpose of this article, I only considered 7 prompts. Among the most pop
 - [Liquid Prompt](https://github.com/nojhan/liquidprompt), the eldest (historically the first to appear).
 
 Note that the number of stars is not necessarily correlated with the age of the software.
-For instance, Liquid Prompt first started in 2010, while Powerlevel10k started in 2014\* and Starship in 2019.
+For instance, Liquid Prompt first started in 2010, while Powerlevel* [started in 2015](https://github.com/Powerlevel9k/powerlevel9k/commit/d78373cdbdd14758457b53b19a6c03ffb9ff0f15) and Starship in 2019.
 
-\* Editor's note: Powerlevel10k is a fork of Powerlevel9k, which [started in 2015](https://github.com/Powerlevel9k/powerlevel9k/commit/d78373cdbdd14758457b53b19a6c03ffb9ff0f15)
 
 ## What You Need is Information Design
 
@@ -151,13 +150,11 @@ As for the design, the canditate prompt systems can be spread in three categorie
 3) those paying extra attention to the design (Liquid Prompt and PowerLevel10k).
 
 The Pure team, for instance, makes a very clear statement that it is "pretty and minimal".
-And by *pretty*, it means "comes with the perfect prompt character" (sic)\* and uses pastel colors.
-Its default look is pretty much obviously shared with Starship,
+And by *pretty*, it means "comes with the perfect prompt character" (*sic*, it is actually `❯`)
+and uses pastel colors. Its default look is pretty much obviously shared with Starship,
 even if it allows for some theme configuration using the *chevrons look* as well.
 In the documentation of this category of design,
 not much is said as to why stuff is displayed (or not).
-
-\* Editor's note: What is the typo here? This seems like a perfectly valid sentence to me.
 
 The second category follows more or less the same philosophy,
 only thinking that *pretty* is to have a colored *background* instead of foreground,
@@ -290,9 +287,7 @@ Now, just as it is very difficult to design good build systems
 (which are a mix of declarative and imperative programs),
 it is a very hard problem to design a prompt configuration system
 (for the very same reasons).
-So don't be too hard on the developers, there is no silver bullet.\*
-
-\* Editor's note: I agree. That's all.
+So don't be too hard on the developers, there is no silver bullet.
 
 
 ### Declaration Against Innovation
@@ -393,8 +388,6 @@ In the table above, I separated the machine and shell-related features in two
 categories: *essentials* and the *miscellaneous* features.
 The miscellaneous category hosts the network-related features, because they are
 notoriously crippled with all kind of pitfalls.
-For instance, if you think you can easily interpret your IP address,
-out of any context just by asking nicely, think again. [Editor's note: Heh.]
 I also put the "dir stack" feature (the `pushd` and `popd` commands)
 there, because it is not frequently used among shell users.
 This is a pity, because it is a powerful feature.
