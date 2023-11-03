@@ -89,10 +89,10 @@ My assessment of the overall design of the contestants is summarized in the foll
 | ------------- | ------- | -------- | ------ | -------- | ----------- | ------------ |
 | Liquid Prompt | 🌟🌟🌟  |  ⭐⭐    |  ⭐⭐  |  🌟🌟🌟  |  🌟🌟🌟     |  🌟🌟🌟      |
 | PowerLevel10k | ⭐⭐    |  🌟🌟🌟  |  ⭐⭐  |  ⭐⭐    |  ⭐⭐       |  ⭐⭐        |
-| Oh-My-Posh    | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ☀️          |  ⭐⭐        |
-| Pure          | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ☀️          |  ⭐⭐        |
-| *ship         | ☀️       |  ⭐⭐    |  ☀️     |  ☀️       |  ☀️          |  ⭐⭐        |
-| Powerline     | ☀️       |  ⭐⭐    |  ☀️     |  ☀️       |  ☀️          |  ☀️           |
+| Oh-My-Posh    | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
+| Pure          | ⭐⭐    |  ⭐⭐    |  ⭐⭐  |  ⭐⭐    |  ⭐         |  ⭐⭐        |
+| *ship         | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐⭐        |
+| Powerline     | ⭐      |  ⭐⭐    |  ⭐    |  ⭐      |  ⭐         |  ⭐          |
 
 The "Design" section of the article (see below) goes into more details as for the *why*.
 
@@ -121,12 +121,12 @@ My assessment of the overall support of each feature sets is summarized in the f
 
 | Prompt        | Essentials | Version control | Environments | Toolsets | Misc   | Services |
 | ------------- | ---------- | --------------- | ------------ | -------- | ------ | -------- |
-| Liquid Prompt | 🌟🌟🌟     | 🌟🌟🌟          | 🌟🌟🌟       | ☀️        | ⭐⭐   |          |
-| *ship         | ⭐⭐       | ⭐⭐            | 🌟🌟🌟       | 🌟🌟🌟   | ☀️      |          |
-| PowerLevel10k | ⭐⭐       | ☀️               | 🌟🌟🌟       | ⭐⭐     | ⭐⭐   | ☀️        |
-| Oh-My-Posh    | ☀️          | ⭐⭐            | ☀️            | ⭐⭐     | ☀️      | ⭐⭐     |
-| Powerline     | ☀️          | ☀️               | ☀️            |          | ⭐⭐   | 🌟🌟🌟   |
-| Pure          | ☀️          | ☀️               |              |          |        |          |
+| Liquid Prompt | 🌟🌟🌟     | 🌟🌟🌟          | 🌟🌟🌟       | ⭐       | ⭐⭐   | _        |
+| *ship         | ⭐⭐       | ⭐⭐            | 🌟🌟🌟       | 🌟🌟🌟   | ⭐     | _        |
+| PowerLevel10k | ⭐⭐       | ⭐              | 🌟🌟🌟       | ⭐⭐     | ⭐⭐   | ⭐       |
+| Oh-My-Posh    | ⭐         | ⭐⭐            | ⭐           | ⭐⭐     | ⭐     | ⭐⭐     |
+| Powerline     | ⭐         | ⭐              | ⭐           | _        | ⭐⭐   | 🌟🌟🌟   |
+| Pure          | ⭐         | ⭐              | _            | _        | _      | _        |
 
 The "Features" section below goes into details about how some prompts support some of those categories.
 
