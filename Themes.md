@@ -28,7 +28,7 @@ Nonetheless, the screenshots here should be (more or less) in the same states, a
 
 ## Default
 
-![default](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/default-long.png)
+![liquidprompt-screenshot-default](https://github.com/liquidprompt/liquidprompt/assets/285009/cc0c63cc-43f6-4fbf-9208-4a57cf12830c)
 
 The default theme for Liquid Prompt targets a simple, one-line, classical prompt,
 while having all the features.
@@ -36,7 +36,7 @@ while having all the features.
 
 ## Alternate VCS
 
-![alternate_vcs](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/included/alternate_vcs-long.png)
+![liquidprompt-screenshot-alternate_vcs](https://github.com/liquidprompt/liquidprompt/assets/285009/0e89cd6f-1d85-4cad-8e94-5c027ee2af61)
 
 The `alternate_vcs` theme is included with Liquid Prompt.
 It is designed to be more flexible than the default theme in terms of what Version Control Systems information is shown in the prompt.
@@ -44,7 +44,7 @@ It is designed to be more flexible than the default theme in terms of what Versi
 
 ## Unfold
 
-![unfold](https://raw.githubusercontent.com/nojhan/liquidprompt/master/docs/theme/included/unfold-long.png)
+![liquidprompt-screenshot-unfold](https://github.com/liquidprompt/liquidprompt/assets/285009/8764ebf9-1af4-4310-8e01-b31731bb1318)
 
 The `unfold` theme is included with Liquid Prompt. It rearranges the default prompt.
 
@@ -53,7 +53,7 @@ It spreads the prompt in three sections on two lines: the main segments are on t
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
-![dotmatrix](https://raw.githubusercontent.com/nojhan/lp-dotmatrix/main/screenshots/dotmatrix-long-chevron.png)
+![liquidprompt-screenshot-dotmatrix](https://github.com/liquidprompt/liquidprompt/assets/285009/69d96c35-fe8d-4e67-afce-d21d1bb1ec28)
 
 DotMatrix is a unique prompt theme, very carefully designed,
 that will completely change the way you imagine the prompt.
@@ -69,7 +69,7 @@ It is also accessible to most colorblind people and comes with many style varian
 
 ## [Neon](https://github.com/nojhan/lp-neon)
 
-![neon](https://raw.githubusercontent.com/nojhan/lp-neon/main/neon-long.png)
+![liquidprompt-screenshot-neon](https://github.com/liquidprompt/liquidprompt/assets/285009/eaac610e-c173-4820-9727-343d49224398)
 
 The neon theme is an extension of the default theme, featuring a "techno-ascii-art" style.
 
@@ -96,7 +96,7 @@ It targets users who are starting out with Git and struggle to remember the clas
 
 ## [Solid](https://github.com/nojhan/lp-solid)
 
-![Solid](https://raw.githubusercontent.com/nojhan/lp-solid/main/solid-long.png)
+![liquidprompt-screenshot-solid](https://github.com/liquidprompt/liquidprompt/assets/285009/b375fc2a-56ed-4b77-a158-d9d2742bd23f)
 
 The *solid* theme is a didactic theme.
 Its aim is not to actually be used as a day-to-day prompt (but you do you), but to expose everything that Liquid Prompt actually watches.
@@ -111,7 +111,7 @@ All data sources that Liquid Prompt handles are shown at all times, along with t
 
 ## [Pureship](https://github.com/nojhan/lp-pureship)
 
-![liquidship](https://raw.githubusercontent.com/nojhan/lp-pureship/main/screenshots/liquidship-long.png)
+![liquidprompt-screenshot-liquidship](https://github.com/liquidprompt/liquidprompt/assets/285009/31203917-f5ad-41b4-8d5b-9d32ab860852)
 
 Pureship is actually a set of 3 themes.
 
@@ -129,4 +129,5 @@ The directory [contrib/status-bar](https://github.com/nojhan/liquidprompt/tree/m
 
 The following screenshot shows an [i3](https://i3wm.org/) session, with Liquid Prompt used as a status bar on top of the screen,
 and a classical *i3bar* at the bottom of the screen, for reference:
-![liquidprompt-i3](https://github.com/nojhan/liquidprompt/assets/285009/acc3f119-23a0-485a-8816-3c40d7b1afa8)
+
+![liquidprompt-i3](https://github.com/liquidprompt/liquidprompt/assets/285009/22291642-fecb-47d5-a548-26b6d0789cbf)
