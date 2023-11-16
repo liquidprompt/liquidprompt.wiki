@@ -11,7 +11,7 @@ Mes principales conclusions sont les suivantes :
 Cet article est divisé en deux parties principales : la première introduit le sujet et présente les principales évaluations ; la deuxième partie entre dans les détails des designs et des fonctionnalités. Enfin, la conclusion donne des conseils sur le choix d'un prompt et propose quelques idées sur l'avenir des systèmes de prompts.
 
 
-# Introduction
+# Comparaison critique de systèmes de prompt
 
 Avertissement : je suis l'auteur original de Liquid Prompt. Au début, j'ai fait cette étude approfondie pour savoir si je devais continuer à m'intéresser à Liquid Prompt ou passer à un autre système. Je vais essayer d'expliquer ici pourquoi je pense toujours que c'est l'un des meilleurs système de prompt du marché.
 
@@ -313,6 +313,6 @@ Une autre tendance intéressante consiste à découpler la collecte des données
 
 En même temps, Liquid Prompt a fait de gros efforts pour permettre aux thèmes de décider de ce qu'il faut afficher et (plus important) comment et quand l'afficher, allant plus loin que de considérer les thèmes comme de simples configurations.
 
-Je pense que ces trois tendances convergent vers l'idée d'un *service* d'invite, où le *serveur* est responsable de la collecte et de la mise en cache des données, tandis que le *client* est responsable de l'articulation de ces informations d'une manière qui soit utile à l'utilisateur (et pas seulement en les affichant).
+Je pense que ces trois tendances convergent vers l'idée d'un *service* de prompt, où le *serveur* est responsable de la collecte et de la mise en cache des données, tandis que le *client* est responsable de l'articulation de ces informations d'une manière qui soit utile à l'utilisateur (et pas seulement en les affichant).
 
 L'idée a été explorée ici et là, à ma connaissance surtout par les développeurs de Liquid Prompt, avec des projets tels que [AngelPS1](https://github.com/dolmen/angel-PS1) de Dolmen et [MOST](https://github.com/Rycieos/most) de Rycieos. Si vous aimez ça, le mainteneur de Liquid Prompt a lancé [une conversation sur les « moteurs de thèmes »](https://github.com/liquidprompt/liquidprompt/discussions/786), n'hésitez pas à la rejoindre et à participer à l'élaboration de l'avenir des systèmes de prompts !
