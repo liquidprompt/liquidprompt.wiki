@@ -24,7 +24,9 @@ In most common states, the Liquid Prompt may be very compact (the default theme 
 
 Nonetheless, the screenshots here should be (more or less) in the same states, and show the same information (to the extent that they actually support it).
 
-# List of Liquid Prompt Themes
+# Packaged Themes
+
+The following themes are provided along with Liquid Prompt.
 
 ## Default
 
@@ -50,6 +52,36 @@ The `unfold` theme is included with Liquid Prompt. It rearranges the default pro
 
 It spreads the prompt in three sections on two lines: the main segments are on the first line, left-aligned, while less important ones are right-aligned. The second line shows the prompt, along with only immediate information (errors, etc.), which makes the prompt location more stable on the screen.
 
+
+# Official Themes
+
+The following themes are provided as separated repositories, but are officially
+supported by the *liquidprompt* team, which update them every time a new
+version of Liquid Prompt is released..
+
+## [Powerline](https://github.com/liquidprompt/liquidprompt-powerline)
+
+
+
+This set of four themes use the classical design of colored segments with
+fancy separators, which was famously introduced by the Powerline project.
+
+The "powerline" theme emulates the (limited) features of the original project,
+but if you want to get the full features provided by Liquid Prompt, you will want
+to use the "powerline_plus" theme.
+
+Additional themes allow the actual prompt to be on a new line ("power2lines")
+or spread the sections more largely on two lines, with right alignement
+("powerpuff").
+
+Those themes also comes with presets for dark or light backgrounds,
+and a high-contrast version.
+
+
+# Third-party Themes
+
+This themes are provided as separated repositories, but there is no guarantee
+that they would be updated along with each new feature of Liquid Prompt.
 
 ## [DotMatrix](https://github.com/nojhan/lp-dotmatrix)
 
