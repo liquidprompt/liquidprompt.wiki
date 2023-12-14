@@ -1,5 +1,16 @@
 # Introduction
 
+Liquid Prompt can be configured in several ways:
+- *templates*: reorganize the location of the sections,
+- *presets*: configure set of variables (enable a feature, change a color or a marking character),
+- *themes*: change the whole design of the prompt.
+
+All of them may be compatible with each other.
+For instance, most themes come with alternate presets to change their color scheme.
+This page list some themes, but do not show the extent of all the configuration combination that can be done with them.
+See each theme repository and look for the presets they provide, for more information.
+
+
 ## How to install
 
 To install and use a theme, download its repository somewhere, source its `*.theme` file after sourcing `liquidprompt`, and then call `lp_theme` with the theme name:
@@ -153,6 +164,7 @@ which share the same design), and [pure](https://github.com/sindresorhus/pure).
 
 The third theme —*liquidship*— is an improved version of *starship*, with all the features of Liquid Prompt
 and some ergonomics improvements.
+
 
 # Status bar
 
