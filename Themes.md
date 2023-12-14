@@ -61,7 +61,7 @@ version of Liquid Prompt is released..
 
 ## [Powerline](https://github.com/liquidprompt/liquidprompt-powerline)
 
-
+![liquidprompt-screenshot-power2lines](https://github.com/liquidprompt/liquidprompt/assets/285009/6d56fe53-8831-4d9a-a61f-3052ad4d538f)
 
 This set of four themes use the classical design of colored segments with
 fancy separators, which was famously introduced by the Powerline project.
