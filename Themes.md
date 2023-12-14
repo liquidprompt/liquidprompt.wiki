@@ -46,6 +46,10 @@ The following themes are provided along with Liquid Prompt.
 The default theme for Liquid Prompt targets a simple, one-line, classical prompt,
 while having all the features.
 
+It also comes with several presets. Below an example of the default theme with both the "256-colors-dark" and the "more-unicode" presets.
+
+![liquidprompt-screenshot-default-256-dark-unicode](https://github.com/liquidprompt/liquidprompt/assets/285009/c5ffac11-71b7-4a3e-938c-dd734e9879a7)
+
 
 ## Alternate VCS
 
