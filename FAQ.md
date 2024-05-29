@@ -64,4 +64,4 @@ See `man 5 sensors.conf` for more information on configuring `lm-sensors`.
 
 Liquid Prompt will look for the available tools at startup, and disable their corresponding feature if they are not installed.
 If you installed a dependency (e.g. Git) during a session, Liquid Prompt will not immediately show its information (e.g. branch name and so on).
-You will have to restart Liquid Prompt so that it sees that the tool is now installed. Either by restarting your terminal, or sourcing the `liquidprompt` file.
+You will have to restart Liquid Prompt so that it sees that the tool is now installed. Either by restarting your terminal, or run `lp_activate`.
