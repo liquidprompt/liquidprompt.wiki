@@ -35,6 +35,14 @@ If you do not have a status bar manager, you can just as well use a fixed X-wind
 ### Prompt timing and/or error display isn't working
 Check in your `.bashrc` that the `$PROMPT_COMMAND` variable is not set, or else prompt will not be available, or at least last command timing will fail. If you must set it or use a add-on that sets it, make sure to set `$PROMPT_COMMAND` before you source Liquidprompt to avoid history, timing, or error display issues. Do not export `$PROMPT_COMMAND`.
 
+If you use [bash-preexec](https://github.com/rcaloras/bash-preexec), put `liquidprompt` after it.
+
+The order should always be:
+1. Anything that references `$PROMPT_COMMAND`
+2. bash-preexec (optional)
+3. `liquidprompt`
+4. Anything that references `precmd_functions` or `preexec_functions` (if using bash-preexec)
+
 ### Sensors throw an error each prompt
 You see an error something like this:
 ```
