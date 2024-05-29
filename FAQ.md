@@ -32,8 +32,8 @@ If you do not have a status bar manager, you can just as well use a fixed X-wind
 
 ## Troubleshooting
 
-### Prompt timing isn't working
-Check in your `.bashrc` that the `$PROMPT_COMMAND` variable is not set, or else prompt will not be available, or at least last command timing will fail. If you must set it or use a add-on that sets it, make sure to set `$PROMPT_COMMAND` before you source Liquidprompt to avoid history and timing issues. Do not export `$PROMPT_COMMAND`.
+### Prompt timing and/or error display isn't working
+Check in your `.bashrc` that the `$PROMPT_COMMAND` variable is not set, or else prompt will not be available, or at least last command timing will fail. If you must set it or use a add-on that sets it, make sure to set `$PROMPT_COMMAND` before you source Liquidprompt to avoid history, timing, or error display issues. Do not export `$PROMPT_COMMAND`.
 
 ### Sensors throw an error each prompt
 You see an error something like this:
