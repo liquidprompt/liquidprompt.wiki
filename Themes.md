@@ -156,6 +156,13 @@ All data sources that Liquid Prompt handles are shown at all times, along with t
 - or "disabled data source" (stroke through).
 
 
+## [Smallid](https://github.com/nojhan/lp-solid)
+
+![smallid-demo](https://github.com/user-attachments/assets/e1c2f0f5-5e46-4fbc-957a-285ea95f40e5)
+
+Smallid is a compact version of the Solid theme, which follows the same idea of displaying everything at the same place, but does it mostly by coloring tags, showing less detailed information, but in a smallest array.
+
+
 ## [Pureship](https://github.com/nojhan/lp-pureship)
 
 ![liquidprompt-screenshot-liquidship](https://github.com/liquidprompt/liquidprompt/assets/285009/31203917-f5ad-41b4-8d5b-9d32ab860852)
