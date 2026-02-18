@@ -1,0 +1,21 @@
+  - [x] correct use of `IFS`
+    - [x] careful quoting
+    - [x] cautious array access
+    - [x] portable array indexing with `_LP_FIRST_INDEX`
+    - [x] printing a "%" character is done with `_LP_PERCENT`
+    - [x] functions/variable naming conventions
+    - [x] functions have local variables
+    - [x] data functions have optimization guards (early exits)
+    - [x] subshells are avoided as much as possible
+    - [x] string substitutions may be done differently in Bash and Zsh (use `_LP_SHELL_*`)
+- tests and checks have been added, ran, and their warnings fixed:
+    - [x] unit tests have been updated (see `tests/test_*.sh` files)
+    - [x] ran `tests.sh`
+    - [x] ran `shellcheck.sh` (requires [shellcheck](https://github.com/koalaman/shellcheck#user-content-installing)).
+- documentation have been updated accordingly:
+    - [x] functions and attributes are documented in alphabetical order
+    - [x] new sections are documented in the default theme
+    - [x] tag `.. versionadded:: X.Y` or `.. versionchanged:: Y.Z`
+    - [x] functions signatures have arguments, returned code, and set value(s)
+    - [x] attributes have types and defaults
+    - [x] ran `docs/docs-lint.sh` (requires Python 3 and `requirements.txt`
